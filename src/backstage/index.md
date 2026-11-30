@@ -1,77 +1,64 @@
-# Backstage Replacing Kion
+# TAMU IT Backstage Portal
 
-Technology Services is launching a new portal for cloud account holders: **Backstage**. Backstage is a self-service platform that gives account owners and operators financial, organizational, and security visibility into their cloud environments, access to their cloud resources, along with new capabilities that Kion did not offer.
+The **TAMU IT Backstage Portal** is the front door for Texas A&M
+Enterprise Compute Environment customers. It connects cloud resources,
+ownership, support contacts, access, costs, and security information in one
+catalog.
 
-Backstage is planned to launch on **December 1, 2026**, and Kion will be retired on **January 1, 2027**.
+The portal is available at [backstage.it.tamu.edu](https://backstage.it.tamu.edu) and uses your Texas A&M NetID through Microsoft Entra ID.
 
-> [!NOTE]
-> More detailed Backstage documentation will be published on this site between now and December 1. A notice with a link to Backstage will be sent when the platform is available.
+For customers with public cloud accounts, this portal replaces Kion as the place to begin work.
 
-## Timeline
-
-| Date | What happens |
-| --- | --- |
-| **December 1, 2026** | Backstage launches. Kion stops receiving new cloud cost data. All other Kion features continue to function. |
-| **January 1, 2027**| Kion will be shut down, and all use transition to Backstage. |
-
-## What Backstage Provides
-
-Backstage is your home base for everything in the cloud: see what you're spending, know your security and compliance status, and request new resources when you need them, all in one self-service portal. Backstage connects to best-in-class tools so you get the best view of your environments.
-
-- **Know where your money is going.** Costs and budget insights are powered by [Vantage](https://www.vantage.sh/), so you can see what you're spending, spot trends, and avoid surprises.
-- **Stay secure with confidence.** Security and compliance visibility is powered by [Wiz](https://www.wiz.io/), giving you a clear picture of how your accounts are doing and what needs attention.
-- **See the big picture.** Understand how your projects, environments, and workspaces fit together and who is responsible for them.
-- **Get what you need, when you need it.** Request and provision new cloud resources yourself, right from the portal.
-
-Backstage is also built to grow. Technology Services and the Enterprise Compute Environment will be able to:
-
-- Integrate with more of the tools and providers you already use, including AI agents and other agentic and automation tools.
-- Make services available to request beyond the major public cloud providers.
-- Offer one-click deployments of blueprints and pre-built solutions for common cloud use cases into your environments.
-- Build features around the university's own processes, such as the annual assessment, attestation and reporting requirements, and the Information Resource Responsibility Agreement (IRRA).
-
-## Getting Started with Backstage
-
-**Your existing Kion Projects and cloud accounts will be imported into Backstage. No action is required to migrate them.**
-
-When Backstage launches on December 1:
-
-1. Open Backstage using the link in the launch notice.
-2. Log in with your Texas A&M University NetID.
-3. Find your project:
-    - **Business customers**: your Kion Projects are now named **Environments**.
-    - **Research customers**: your Kion Projects are now named **Workspaces**.
-4. Explore information about your resources using the integrations.
-5. Test accessing your accounts in AWS, Azure, and GCP.
-
-## What Happens to Kion Data
-
-Kion and Backstage will overlap for a short period. Use the table below to plan around what is available where.
-
-| Data or feature | In Kion | In Backstage |
+| Task | Where to begin | Feature |
 | --- | --- | --- |
-| Cloud spend before December 1, 2026 | Available until January 1, 2027 | Available at launch (limited to Sept 1, 2024) |
-| Cloud spend after December 1, 2026 | Not available | Available |
-| Cloud Account access | Available until January 1, 2027 | Available on December 1 |
-| Compliance and security findings | Available until January 1, 2027 | Available on December 1 |
+| Find a Project | [Backstage](https://backstage.it.tamu.edu) | Find the Environments and Workspaces |
+| Open an AWS, Azure, or GCP account | [Backstage](https://backstage.it.tamu.edu) | An Access Profile sends you to the provider console |
+| Review spending | [Backstage](https://backstage.it.tamu.edu) | Vantage provides reports and detailed cost analysis |
+| Review security and compliance | [Backstage](https://backstage.it.tamu.edu) | Wiz provides findings and remediation information |
+| Request support or report a problem | [IT support page](https://www.it.tamu.edu/help/index.html) or [email](mailto:cloudops@tamu.edu) | TeamDynamix tracks the request |
 
-Kion data will not be available after it is shut down on January 1, 2027. If you rely on any data or features that are not covered by  Backstage, please get in touch before then.
+## Start Here
 
-## Preparing for the Transition
+- **Moving from Kion?**
+  - Read the [launch day guide](launch-day.md), then use the [migration map](migrating-from-kion.md).
+- **Looking for a project?**
+  - Follow [finding Environments and Workspaces](finding-resources.md).
+- **Need cloud-console access?**
+  - Use [Access Profiles](cloud-access.md).
+- **Checking cost or security?**
+  - Continue in [Vantage](costs.md) or [Wiz](security.md).
+- **Need help?**
+  - See [Help and Troubleshooting](help.md).
 
-- **Do a quick orientation**. Make sure you can log in with your NetID, and that you know where to find and can see everything that you need. Some Kion Projects may undergo small name changes or be merged with others when they're imported into Backstage.
-- **Confirm your access.** Use the Access Profiles to confirm that you can still access your Cloud accounts. If you have a team, make sure they have also confirmed their access.
-- **Plan for the January 1 cutover.** After January 1, 2027, Kion can no longer be used to access your cloud accounts. Check this site before then for how to access your accounts through Backstage.
-- **Update your tooling.** Scripts, automation, or documentation that depend on Kion (including the Kion CLI) will stop working when Kion is shut down. Replacement details will be published.
-- **Save what you need.** Export any Kion reports you need to keep.
+## What the Portal Provides
 
-> [!NOTE]
-> Some Kion Projects may undergo small name changes or be merged with others when they're imported into Backstage.
+The portal's launch capabilities include:
 
-## Getting Help
+- A searchable catalog of Environments, Workspaces, cloud accounts, services,
+  cost centers, teams, and Access Profiles.
+- Clear ownership and operational contacts for catalog resources.
+- Cloud-provider console links associated with the Access Profiles you can use.
+- Cost summaries and deep links into Vantage.
+- Security summaries, compliance information, and deep links into Wiz.
+- Guided requests for provisioning new supported resources and granting access profiles.
 
-If you have questions about the transition or need help using any of the new portals, contact the Cloud Services team at [cloudops@tamu.edu](mailto:cloudops@tamu.edu).
+### Imported Data and Differences
 
-## Archived Kion Documentation
+Existing customers and resources have been imported, but because Backstage uses a substantially different organizing model than previous used, some details may have changed or be incorrectly imported. Some notable differences include:  
+  
+- **Account Consolidations**: Cloud accounts from different providers that are clearly in service to the same university function were combined under a new consolidated Environment or Workspace. Previously, these accounts may have had their own distinct Kion Project.
+- **Name and Title Renames**: Environments and Workspaces use a more human-friendly name than their Kion Project predecessors. Most cloud account resources have not been renamed, but can be by request.
+- **Operational Teams**: Rather than each Environment or Workspace getting its own set of groups, identical groups across accounts and providers have been consolidated into a core set of reusable groups, called Operational Teams.
+  
+> [!IMPORTANT]
+> If an expected item is not visible or is incorrectly configured, use the [support guide](help.md) to let us know as soon as you notice the issue.
 
-The previous Kion documentation remains available for reference during the transition under [Archive → Kion (Archived)](../archive/kion/kion.md). It will not be updated.
+More information can be found in the [Kion migration map](migrating-from-kion.md).
+
+## Launch and Kion Retirement
+
+The Backstage portal will launch the week of **December 1, 2026**. Kion will remain available for a limited transition period and is scheduled to retire on **January 1, 2027**.
+
+Please compare your existing Kion Projects and cloud accounts with the imported resources in the Backstage portal to ensure accuracy and completeness, and verify that any Kion features you rely on are available and correctly configured in Backstage. [Let us know](help.md) promptly if you notice any discrepancies.
+
+The previous Kion documentation remains available in the [Kion archive](../archive/kion/kion.md) for reference and is no longer maintained.

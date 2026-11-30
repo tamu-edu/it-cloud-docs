@@ -28,7 +28,15 @@
       - [Load Balancers](cloud/azure/network/services/connect_load_balancer.md)
       - [Virtual Machines](cloud/azure/network/services/connect_vm.md)
 
-- [Backstage (Replacing Kion)](backstage/index.md)
+- [Backstage Portal](backstage/index.md)
+  - [Launch Day Guide](backstage/launch-day.md)
+  - [Migrating from Kion](backstage/migrating-from-kion.md)
+  - [Finding Environments and Workspaces](backstage/finding-resources.md)
+  - [Accessing Cloud Accounts](backstage/cloud-access.md)
+  - [Costs in Vantage](backstage/costs.md)
+  - [Security in Wiz](backstage/security.md)
+  - [Using the Portal](backstage/using-the-portal.md)
+  - [Help and Troubleshooting](backstage/help.md)
 
 - [Archive]()
   - [Kion (Archived)](archive/kion/kion.md)
