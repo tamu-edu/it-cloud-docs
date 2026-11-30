@@ -1,6 +1,6 @@
-# Migrating from Kion
+# Kion to Backstage Orientation
 
-Existing Kion customers should begin in the TAMU IT Backstage Portal. The new portal intends to preserve the most commonly used workflows while routing specialized cost and security work to Vantage and Wiz.
+The TAMU IT Backstage Portal is the new interface for managing cloud resources, replacing Kion, and intends to preserve the most commonly used features and workflows while integrating cost and security features from best-in-class external tools Vantage and Wiz.
 
 ## Quick Equivalence Guide
 
@@ -13,7 +13,7 @@ Existing Kion customers should begin in the TAMU IT Backstage Portal. The new po
 | Project admins, owners, and members | Operating Teams, Accountable Owners, and Access Profile groups. | A new model for accountability and operations; a single owner is accountable, but a team may share operational responsibility. Access Profiles are separate and determine resource access. |
 | Kion API or CLI workflow | Provider-native, Vantage, Wiz, or documented portal workflow | Similar features are planned but won't be available immediately. Request help for a required unsupported workflow. |
 
-## What Is Migrated
+## What Was Migrated
 
 Existing Kion projects, cloud accounts, access roles, relationships are imported and connected to catalog entities. Customers do **not** need to request any new resources because Kion is being replaced.
 

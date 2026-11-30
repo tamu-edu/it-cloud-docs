@@ -30,7 +30,7 @@
 
 - [Backstage Portal](backstage/index.md)
   - [Launch Day Guide](backstage/launch-day.md)
-  - [Migrating from Kion](backstage/migrating-from-kion.md)
+  - [Kion to Backstage](backstage/coming-from-kion.md)
   - [Finding Environments and Workspaces](backstage/finding-resources.md)
   - [Accessing Cloud Accounts](backstage/cloud-access.md)
   - [Costs in Vantage](backstage/costs.md)

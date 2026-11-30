@@ -10,7 +10,7 @@
 ## What's Covered
 
 - **Cloud Providers** — Network design, access, migration, and service-by-service configuration for AWS and Azure.
-- **TAMU IT Backstage Portal** — Launch guidance, Kion migration, cloud access, costs, security, and support.
+- **TAMU IT Backstage Portal** — Launch guidance, Kion to Backstage guides, and accessing your cloud accounts, cost, and security data.
 - **Email Authentication** — University standards and configuration.
 - **GitHub** — Guidelines, organizations, teams, and migration tooling.
 

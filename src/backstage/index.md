@@ -20,7 +20,7 @@ For customers with public cloud accounts, this portal replaces Kion as the place
 ## Start Here
 
 - **Moving from Kion?**
-  - Read the [launch day guide](launch-day.md), then use the [migration map](migrating-from-kion.md).
+  - Read the [launch day guide](launch-day.md), then use the [Kion to Backstage orientation map](coming-from-kion.md).
 - **Looking for a project?**
   - Follow [finding Environments and Workspaces](finding-resources.md).
 - **Need cloud-console access?**
@@ -53,7 +53,7 @@ Existing customers and resources have been imported, but because Backstage uses 
 > [!IMPORTANT]
 > If an expected item is not visible or is incorrectly configured, use the [support guide](help.md) to let us know as soon as you notice the issue.
 
-More information can be found in the [Kion migration map](migrating-from-kion.md).
+More information can be found in the [Kion to Backstage orientation map](coming-from-kion.md).
 
 ## Launch and Kion Retirement
 
