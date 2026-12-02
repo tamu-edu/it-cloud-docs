@@ -16,6 +16,12 @@ Sign in with your NetID. If you are full-time faculty or staff you can start
 requesting resources immediately; everyone else sees the portal once they've
 been added to an Environment or Workspace.
 
+:::important Feedback is a gift  
+The Cloud Portal is brand new and under heavy development. We will be making changes often, especially right after initial release, so watch our [Teams channels](/backstage/help) for announcements.
+
+**We want to make the Cloud Portal the best tool for _you_, so let us know what you think - the good _and_ the bad!**  
+:::
+
 ## What you do here
 
 | Task | Where |
