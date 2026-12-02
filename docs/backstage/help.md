@@ -20,16 +20,13 @@ before you build than a week after. Reach out early.
 | **Email [cloudsecurity@tamu.edu](mailto:cloudsecurity@tamu.edu)** | Security findings, suspected compromise, exposed credentials, data-handling questions | Urgent items are triaged immediately |
 | **Email [github@tamu.edu](mailto:github@tamu.edu)** | Texas A&M GitHub organizations and teams | Business hours |
 
-Requests for new resources and access are **not** emails; use the portal's
-[request templates](../start/request-account.md). That gives you tracking,
-review, and an audit trail that email can't.
+Cloud Account Requests have moved out of TeamDynamix ("TDX") and into the Cloud Portal; use the portal's
+[request templates](../start/request-account.md).
 
-:::note TeamDynamix ("TDX" in IT lingo)
-The former Cloud Account request form has been retired in favor
-of Cloud Portal templates and [cloudops@tamu.edu](mailto:cloudops@tamu.edu).
-Incidents affecting your running workloads should still go to your operating
-team's normal incident process; the portal's **Support** card routes to the
-right queue when one is configured.
+:::note TeamDynamix ("TDX" in practice)
+Automated systems may create TeamDynamix tickets for issues and security findings for cloud accounts, and will try to assign these to an IT Team when available. We haven't yet determined what the behavior should be when an IT Team isn't used, as only IT Teams are assignable in TeamDynamix. The current behavior is to create the ticket in the name of the Accountable Owner and assigned to the Cloud Security team for tracking purposes.  
+  
+The leading proposal is to also create matching TeamDynamix Assignment Groups for each Operating Team in Backstage, even though the members of these teams are often no Technology Services employees. [Let us know](mailto:cloudops@tamu.edu) what you think about this!
 :::
 
 ## What to include
