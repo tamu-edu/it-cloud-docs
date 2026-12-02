@@ -24,9 +24,9 @@ Cloud Account Requests have moved out of TeamDynamix ("TDX") and into the Cloud 
 [request templates](../start/request-account.md).
 
 :::note TeamDynamix ("TDX" in practice)
-Automated systems may create TeamDynamix tickets for issues and security findings for cloud accounts, and will try to assign these to an IT Team when available. We haven't yet determined what the behavior should be when an IT Team isn't used, as only IT Teams are assignable in TeamDynamix. The current behavior is to create the ticket in the name of the Accountable Owner and assigned to the Cloud Security team for tracking purposes.  
-  
-The leading proposal is to also create matching TeamDynamix Assignment Groups for each Operating Team in Backstage, even though the members of these teams are often no Technology Services employees. [Let us know](mailto:cloudops@tamu.edu) what you think about this!
+Automated systems may create TeamDynamix tickets for cloud account issues and security findings, assigning them to an associated IT Team when available. Because non-IT teams do not exist in TDX, tickets without a resolved IT Team are currently created under the Accountable Owner's name and routed to Cloud Security for tracking.
+
+We haven't yet determined what the correct behavior should be in these cases. The leading proposal is to also create a TeamDynamix Assignment Group for each Operating Team in Backstage, even though the members of these teams are often not Technology Services employees. [Let us know](mailto:cloudops@tamu.edu) what you think about this!
 :::
 
 ## What to include
