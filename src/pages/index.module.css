@@ -1,0 +1,93 @@
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.heroButton,
+.heroButtonSecondary {
+  border: 2px solid #fff;
+  font-family: var(--aggie-font-ui);
+  font-weight: 700;
+}
+
+.heroButton {
+  color: #4f001a;
+  background: #fff;
+}
+
+.heroButton:hover {
+  color: #370012;
+  background: #e9e4dc;
+  border-color: #e9e4dc;
+}
+
+.heroButtonSecondary {
+  color: #fff;
+  background: transparent;
+}
+
+.heroButtonSecondary:hover {
+  color: #4f001a;
+  background: #fff;
+}
+
+.quickTasks {
+  padding: 2rem 0 2.5rem;
+  background: var(--ifm-background-surface-color);
+  border-block: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.sectionIntro {
+  max-width: 52rem;
+  margin-bottom: 1.5rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 1.1rem;
+}
+
+.taskGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.taskGrid a {
+  display: block;
+  min-height: 100%;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--ifm-color-primary);
+  background: var(--ifm-card-background-color);
+  font-family: var(--aggie-font-ui);
+  font-weight: 600;
+}
+
+.guidanceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.guidanceGrid > div {
+  min-width: 0;
+}
+
+.guidanceGrid ul {
+  margin-bottom: 0;
+}
+
+@media (max-width: 996px) {
+  .taskGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .taskGrid,
+  .guidanceGrid {
+    grid-template-columns: 1fr;
+  }
+}

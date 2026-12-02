@@ -1,0 +1,255 @@
+/**
+ * The front page's section tiles, implementing AggieUX's `linked-card`.
+ *
+ * WHY THIS FILE EXISTS AT ALL: the markup here carried a bare `linked-card`
+ * class for a long time, copied off tools.security.tamu.edu without the
+ * stylesheet that gives it meaning. Nothing in this repo, and nothing in Infima,
+ * ever defined it — so the "tiles" rendered as plain text columns. These rules
+ * are that class, implemented locally.
+ *
+ * WHICH AGGIEUX: the values are v1.x's, the line tools.security.tamu.edu loads,
+ * measured off its live cards rather than read off the prose docs. The
+ * *structure* is 2.1.0's, which redesigned nothing — same 2px border, same 12px
+ * radius, same `-0.5rem 0.5rem` hover shadow, same notch, same on-dark palette —
+ * but moved the card from the `<a>` onto the wrapping element and turned the link
+ * into a stretched `::after` overlay. Following 2.1.0 there costs nothing
+ * visually and keeps the link's accessible name down to the heading text instead
+ * of the heading plus the whole description.
+ *
+ * These rules live in a module, not in `src/css/custom.css`, because the card
+ * only *reads* Infima variables. The hero's rules are global for the opposite
+ * reason: `.hero--primary` re-points them, which a build-hashed class cannot do.
+ * A useful side effect is that `.linkedCard h2` outranks our global `h2` on
+ * specificity, so nothing here depends on stylesheet injection order.
+ */
+
+.features {
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+  width: 100%;
+}
+
+/* The grid cell. Infima's `.col` already supplies the gutter padding; this adds
+   the gap between rows and makes the cell a flex container, which is what
+   stretches the single card inside it to the height of the tallest in its row. */
+.cardCol {
+  display: flex;
+  margin-bottom: 1.5rem;
+}
+
+/**
+ * Four across above 1200px, two down to Infima's own column breakpoint at 996px,
+ * below which its `.col` takes over at 100% and these tiles stack.
+ *
+ * Infima has only that one breakpoint, so `col--3` left alone would put four
+ * ~200px cards in the 997-1200px band — a laptop at default zoom, or a tablet in
+ * landscape. This re-points Infima's `--ifm-col-width`, which both its `flex`
+ * shorthand and its `max-width` read from, rather than overriding either
+ * directly.
+ *
+ * The class is written twice on purpose. `.col--3` is a single class, so one
+ * `.cardCol` would only tie with it and win on source order — and the order in
+ * which webpack injects module CSS relative to Infima is not something this repo
+ * controls. Doubling it reaches (0,2,0) and wins outright.
+ *
+ * That specificity is also why the query needs a lower bound. Infima stacks
+ * columns with `.col { --ifm-col-width: 100% }` at (0,1,0), so an unbounded
+ * `max-width: 1200px` here would outrank it and hold two ~215px cards side by
+ * side on a phone. `min-width: 997px` is the exact complement of Infima's own
+ * `max-width: 996px`, which hands the stack back to it below that.
+ */
+@media (min-width: 997px) and (max-width: 1200px) {
+  .cardCol.cardCol {
+    --ifm-col-width: 50%;
+  }
+}
+
+.linkedCard {
+  /**
+   * The page's own background colour, which the notch below is filled with and
+   * which the arrow inverts to on hover.
+   *
+   * This cannot be `var(--ifm-background-color)`. Infima sets that variable to
+   * `transparent` in light mode (default.css:134, "Body's background") and only
+   * gives it a real value — #1b1b1d — in dark (line 2893). It works as the *body*
+   * background because the browser's default white shows through; it fails for
+   * anything that has to paint over something, which is both uses here. Used
+   * directly, the notch would have shown the card's hover tint instead of staying
+   * crisp, and the hovered arrow would have disappeared in light mode entirely.
+   *
+   * So: the literal for light, and Infima's variable for dark, where it is real
+   * and worth tracking if upstream retunes the dark page colour.
+   */
+  --aggie-tile-page-bg: #ffffff;
+
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  width: 100%;
+  /* The generous top padding is what clears the notched corner below. */
+  padding: 3.25rem 1.5rem 1.5rem;
+  border: 2px solid var(--ifm-color-primary);
+  border-radius: 0.75rem;
+  background-color: transparent;
+  /* Enumerated rather than `all`, which AggieUX uses: `all` also animates the
+     `outline` added by :focus-within, so a keyboard focus ring fades in. */
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/**
+ * The notched top-right corner — the motif that makes this card recognisable as
+ * AggieUX's. A 2.5rem box pulled 2px out on both sides so its own border sits on
+ * top of the card's, with only the outer corner rounded.
+ *
+ * Filled with the page colour rather than AggieUX's literal white because it is
+ * meant to read as a bite taken out of the card: AggieUX has to respecify the
+ * fill per section (`.section-wrap--gray-100`, `--gray-900`), whereas one token
+ * that follows the theme covers both of ours.
+ */
+.linkedCard::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  z-index: 1;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--ifm-color-primary);
+  border-radius: 0 0.75rem 0 0;
+  background-color: var(--aggie-tile-page-bg);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/**
+ * The arrow sitting in that corner, over the notch — hence the z-index above it.
+ *
+ * A mask, not an inline `<svg>`, following the footer chevron in
+ * `src/css/custom.css`: the colour comes from `background-color`, so the hover
+ * and dark-mode recolours are one property each instead of a `fill` on a nested
+ * element. `static/img/arrow-up-right.svg` is AggieUX's own icon, copied from
+ * https://aux.tamu.edu/icons/aux-prod-icons/arrow-up-right.svg — the same
+ * directory `angles-right.svg` came from. The leading slash resolves at build
+ * time through webpack's `resolve.roots`, not at runtime, and at 350 B it inlines
+ * as a data URI. `-webkit-mask` is for Safari below 15.4.
+ *
+ * Position and size are AggieUX's arithmetic flattened: its `.link-arrow` is a
+ * 2.5rem box inset 0.25rem with 0.45rem of padding, which puts a 25px glyph
+ * 0.7rem from each edge.
+ */
+.linkedCard::before {
+  content: '';
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  width: 1.5625rem;
+  height: 1.5625rem;
+  background-color: var(--ifm-color-primary);
+  -webkit-mask: url('/img/arrow-up-right.svg') no-repeat center / contain;
+  mask: url('/img/arrow-up-right.svg') no-repeat center / contain;
+  transition: background-color 0.3s ease;
+}
+
+/* AggieUX sets 2rem here. Ours is a step down because these titles are far
+   longer than the Toolbox's — "Information Security Risk Assessment Procedures"
+   against "CLEAR" — and at 2rem the longest heading outweighs the description
+   it is supposed to introduce. Family and weight come from the global `h2`. */
+.linkedCard h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--ifm-color-primary);
+}
+
+.cardEyebrow {
+  flex-basis: 100%;
+  margin-bottom: 0.5rem;
+  color: var(--ifm-color-primary);
+  font-family: var(--aggie-font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* No colour or decoration of its own: the heading above owns both, so the link
+   is invisible as a link and the whole card reads as the affordance. */
+.linkedCard h2 a {
+  color: inherit;
+  text-decoration: none;
+  /* Explicit, and load-bearing: the overlay below is positioned against the
+     nearest positioned ancestor, which must be the card and not the anchor.
+     AggieUX 2.1.0 spells this out on its own link for the same reason. */
+  position: static;
+}
+
+/* AggieUX 2.1.0's stretched link: one anchor, expanded to cover the card, so the
+   entire surface is clickable while the accessible name stays "Identity
+   Security" rather than that plus 40 words of description. The tradeoff is that
+   text inside the card is no longer selectable. */
+.linkedCard h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 0.75rem;
+}
+
+/* Deliberately no `color` on the description. AggieUX hardcodes `#000000` on its
+   content wrapper; leaving it to Infima is what makes these cards work in dark
+   mode without a second rule. */
+.linkedCard p {
+  margin-bottom: 0;
+}
+
+/* Hover, on the card rather than the anchor, so the whole surface responds — the
+   shadow offsets down and to the *left*, which is AggieUX's, not a mistake.
+   `--ifm-color-primary-darkest` stands in for their literal `#3c0000`; it is the
+   same relationship to our maroon that theirs is to #500000, and it inverts with
+   the theme for free. */
+.linkedCard:hover {
+  border-color: var(--ifm-color-primary-darkest);
+  background-color: rgba(0, 0, 0, 0.05);
+  box-shadow: -0.5rem 0.5rem 0 0 var(--ifm-color-primary-darkest);
+}
+
+.linkedCard:hover::after {
+  border-color: var(--ifm-color-primary-darkest);
+  background-color: var(--ifm-color-primary-darkest);
+}
+
+/* The arrow flips to the page colour, against the now-filled notch. */
+.linkedCard:hover::before {
+  background-color: var(--aggie-tile-page-bg);
+}
+
+/* AggieUX sets `outline: none` on its card link. Putting the ring on the card
+   instead means keyboard focus outlines the whole tile — the thing that will be
+   activated — rather than just the heading text inside it. */
+.linkedCard:focus-within {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 3px;
+}
+
+/**
+ * The only two things the dark theme needs of its own. Everything else inverts
+ * through `--ifm-color-primary`, which is #ffffff in dark mode — and that is
+ * exactly AggieUX's `--on-dark` card border, so the whole variant comes for free.
+ */
+[data-theme='dark'] .linkedCard {
+  --aggie-tile-page-bg: var(--ifm-background-color); /* real here: #1b1b1d */
+}
+
+/* The hover tint is the exception, because it cannot invert: AggieUX darkens with
+   rgba(0,0,0,.15), which reads on their maroon sections but is invisible against
+   #1b1b1d. Lighten instead. */
+[data-theme='dark'] .linkedCard:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}

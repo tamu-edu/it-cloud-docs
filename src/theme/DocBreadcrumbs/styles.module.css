@@ -1,0 +1,14 @@
+/**
+ * Copied with the component from `@docusaurus/theme-classic` 3.0.0
+ * (`lib/theme/DocBreadcrumbs/styles.module.css`), unchanged. An ejected component
+ * cannot reach the original's CSS module, and these two declarations are the
+ * whole file.
+ *
+ * Breadcrumb typography lives in `src/css/custom.css` (`.breadcrumbs` is given
+ * the AggieUX UI font alongside the other nav components), not here.
+ */
+
+.breadcrumbsContainer {
+  --ifm-breadcrumb-size-multiplier: 0.8;
+  margin-bottom: 0.8rem;
+}

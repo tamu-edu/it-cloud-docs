@@ -1,4 +1,4 @@
-name: github pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -14,26 +14,22 @@ jobs:
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-      - name: Setup mdBook (with plugins)
-        uses: jontze/action-mdbook@v2
+      - uses: actions/setup-node@v4
         with:
-          token: ${{secrets.GITHUB_TOKEN}}
-          mdbook-version: "0.5.3"
-          use-admonish: true
-          admonish-version: "1.20.0"
-          use-mermaid: true
-          mermaid-version: "0.17.0"
+          node-version: 24
+          cache: npm
 
-      - run: mdbook build
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Fix navigation paths for production
-        run: ./inject-base-url.sh "" "./book"
+      - name: Build website
+        run: npm run build
 
       - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4.6.4
         with:
-          folder: book
+          folder: build
           branch: gh-pages
           clean-exclude: pr-preview/

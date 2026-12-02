@@ -1,0 +1,835 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+
+/* The three AggieUX sans families in a single request. Separate @import rules
+   are fetched sequentially and each one blocks rendering, so they are combined
+   into one URL. */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&family=Oswald:wght@200..700&family=Work+Sans:wght@100..900&display=swap");
+
+:root {
+  --ifm-color-primary: #4f001a;
+  --ifm-color-primary-dark: #470017;
+  --ifm-color-primary-darker: #430016;
+  --ifm-color-primary-darkest: #370012;
+  --ifm-color-primary-light: #57001d;
+  --ifm-color-primary-lighter: #5b001e;
+  --ifm-color-primary-lightest: #670022;
+  --ifm-heading-color: #4f001a;
+  --ifm-code-font-size: 95%;
+
+  /**
+   * AggieUX type roles. Three stacks, so a family can be reassigned in one
+   * place instead of hunting through selectors:
+   *
+   *   body    Open Sans  — running prose, tables, h4/h6, everything unmarked
+   *   ui      Work Sans  — navigation, chrome, form controls, h3/h5
+   *   display Oswald     — h1 and h2; condensed, so it stays legible at large
+   *                        sizes and wraps less
+   *
+   * Each stack ends in a real fallback: these are hotlinked webfonts, and
+   * naming a single family means a failed fetch drops the page to the
+   * browser's default serif.
+   */
+  --aggie-font-body: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --aggie-font-ui: 'Work Sans', 'Open Sans', system-ui, -apple-system,
+    sans-serif;
+  --aggie-font-display: 'Oswald', 'Work Sans', system-ui, -apple-system,
+    sans-serif;
+
+  /* Each of h1–h6 names its own family below, per AggieUX. This variable is the
+     fallback for the heading-ish surfaces Infima styles that are not actual
+     heading elements, so it stays on the UI face. */
+  --ifm-heading-font-family: var(--aggie-font-ui);
+  --ifm-font-family-base: var(--aggie-font-body);
+
+  /**
+   * Links, per AggieUX's `a, .link`: maroon, bold, 2px underline, lightening to
+   * #732f2f and dropping the underline on hover.
+   *
+   * --ifm-link-color is deliberately absent. Infima already defaults it to
+   * `var(--ifm-color-primary)`, which is the site maroon, so links track the
+   * palette rather than pinning a second copy of it. This replaces a hardcoded
+   * teal (#1b9d92) that was neither a TAMU colour nor accessible: 3.34:1 on
+   * white, short of the 4.5:1 AA wants for body text. The maroon is 15.6:1.
+   *
+   * Weight and underline are not set here — see the `.markdown a` rule below for
+   * why they have to be scoped to content instead.
+   */
+  --ifm-link-hover-color: #732f2f;
+
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-navbar-height: 4.25rem
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #ffffff;
+  --ifm-color-primary-dark: #e6e6e6;
+  --ifm-color-primary-darker: #d9d9d9;
+  --ifm-color-primary-darkest: #b3b3b3;
+  --ifm-color-primary-light: #ffffff;
+  --ifm-color-primary-lighter: #ffffff;
+  --ifm-color-primary-lightest: #ffffff;
+  --ifm-heading-color: #ffffff;
+
+  /* AggieUX ships no dark mode, so this pair is ours. Maroon on the dark
+     background is 1.10:1 — invisible — and letting links inherit the dark
+     primary (#ffffff) would make them identical to headings and near-identical
+     to #e3e3e3 body text, leaving the underline to carry the whole affordance. A
+     light rose keeps the maroon identity and separates from prose by hue:
+     8.66:1 on #1b1b1d. */
+  --ifm-link-color: #e5a9a9;
+  --ifm-link-hover-color: #f0b8b8;
+
+  /* SPIKE (@easyops-cn/docusaurus-search-local): the plugin uses one variable,
+     --search-local-highlight-color, for two jobs — the matched-term colour and
+     the selected hit's background — and defaults it to --ifm-color-primary. At
+     #ffffff that means matched terms vanish into the surrounding text *and* the
+     selected row becomes a white block with white text on it.
+     Setting it to the link rose fixes both at once, provided the selected row's
+     text then goes dark instead of white: rose-on-dark for the marks, maroon-on-
+     rose for the selected row (7.9:1 both ways). */
+  --search-local-highlight-color: #e5a9a9;
+  --search-local-hit-active-color: #4f001a;
+
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/**
+ * Front-page hero — AggieUX's `page-header--bold` with a `heading-group--display`
+ * heading, matching the sibling Tools site (https://tools.security.tamu.edu/).
+ * The markup is src/pages/index.js.
+ *
+ * Two things here are ours rather than theirs, both because this band is maroon
+ * where AggieUX's is grey (#f6f6f6):
+ *
+ *  1. The colours come from AggieUX's own maroon variant of this same component,
+ *     `page-header--primary-brand` (background #500000), which specifies title
+ *     #ffffff, superhead #e9e4dc, description #ffffff and description links
+ *     #ffffff lightening to #d6d3c4. Ratios quoted below are against our band,
+ *     #4f001a, and every one of them is higher again on the dark band #3c001c.
+ *  2. The bar under the title is the one element that variant does *not*
+ *     recolour, so AggieUX leaves it #732f2f — 1.62:1 on maroon, an invisible
+ *     smudge, and the only value here that had to be invented. It is white,
+ *     matching the title.
+ *
+ * These rules are global rather than living in a page CSS module because the
+ * band already has to be: `.hero--primary` works by re-pointing Infima's hero
+ * variables, which a build-hashed module class cannot do. Splitting the hero
+ * across both files is what left a dead `.buttons` rule in each — one
+ * unreferenced, and one a global selector that could never match the hashed
+ * class it named. `hero` classes appear nowhere but src/pages/index.js.
+ */
+.hero--primary {
+  /* Theirs is 3rem top and bottom (Infima's default is 4rem, and the template
+     had 5rem). At 3rem this band comes out ~274px tall, the same as theirs. */
+  padding: 3rem 0;
+  /* Left-aligned like theirs. The template centred it. */
+  text-align: left;
+}
+
+/**
+ * The left inset. Doubling the container's own padding puts the hero text one
+ * --ifm-spacing-horizontal further in than the container edge — which is exactly
+ * where the feature-card headings below it sit, since they carry
+ * `padding-horiz--md` inside the same container. Written as a multiple rather
+ * than a pixel figure so the two edges stay aligned at every viewport width,
+ * including the ones where Infima swaps the container's max-width.
+ */
+.hero--primary .container {
+  padding-left: calc(var(--ifm-spacing-horizontal) * 2);
+}
+
+.hero__superhead {
+  display: block;
+  font-family: var(--aggie-font-ui);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+  /* AggieUX's on-maroon superhead colour, 12.3:1. Deliberately not white: it
+     keeps the title as the only pure-white text in the band. */
+  color: #e9e4dc;
+}
+
+.hero__title {
+  /* Work Sans 900 *italic*. No italic face is loaded — our Google Fonts request
+     asks for none, and neither does the Tools site's — so this is a browser-
+     synthesised oblique, which is precisely what that site renders. Matching
+     their display face therefore costs no extra font request, and the upright
+     and slanted forms measure identically. */
+  font-family: var(--aggie-font-ui);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.2;
+  text-transform: uppercase;
+  /* The `h1` rule below tracks Oswald out by .015em; Work Sans 900 does not need
+     it at this size, and theirs is `normal`. */
+  letter-spacing: normal;
+  /**
+   * 3rem to match theirs, holding one line as far down as the type allows.
+   *
+   * This title sets to 19x its font size (912px at 48px, measured in the loaded
+   * face), and the container leaves the viewport less 48px of padding, so one
+   * line needs `19F + 48 <= vw`. At F = 4.6vw that inequality holds for any
+   * viewport above ~380px, which is why the middle term is in vw: the title
+   * shrinks just fast enough to stay on one line instead of reflowing to two at
+   * some awkward tablet width. 3rem is reached at 1044px and holds above it;
+   * below ~580px the 1.75rem floor takes over and it wraps to two lines, which
+   * is the right answer on a phone.
+   */
+  font-size: clamp(1.75rem, 4.6vw, 3rem);
+  /* Belt and braces on the line above: 912px plus a little slack. */
+  max-width: 60rem;
+  /* AggieUX zeroes this too, and it is not cosmetic: Infima's 1rem heading
+     margin-bottom is adjacent to the bar's 0.5rem margin-top, the two collapse
+     to the larger of the pair, and the gap under the title comes out 16px
+     instead of 8px — which is the whole difference between this band's height
+     and theirs. */
+  margin: 0;
+  /* 15.6:1. Through the variable because Infima's `.hero__title` takes its
+     colour from --ifm-heading-color. */
+  --ifm-heading-color: #ffffff;
+}
+
+/**
+ * AggieUX's `.heading-group--display::after` — 5rem x 0.75rem, 0.5rem under the
+ * title. White rather than their #732f2f, per the note at the top of this block.
+ * `display: block` where theirs is `inline-block`; both put it on its own line
+ * after a block-level h1, and block does not depend on that staying true.
+ */
+.hero__heading-group::after {
+  content: '';
+  display: block;
+  width: 5rem;
+  height: 0.75rem;
+  margin-top: 0.5rem;
+  background-color: #ffffff;
+}
+
+.hero__subtitle {
+  font-family: var(--aggie-font-body);
+  /* Infima's own .hero__subtitle is 1.5rem; theirs is 1.1rem. */
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0.75rem 0;
+  /* A prose measure, narrower than the title's column above it. 46rem is about
+     the 743px content column theirs uses, where this text sets to two lines. */
+  max-width: 46rem;
+  /* No `color`: Infima's `.hero--primary` already points --ifm-hero-text-color
+     at the inverse font colour, and the dark-mode rule below pins it to white,
+     so this inherits white in both themes from one place. */
+}
+
+/**
+ * Description links. The maroon AggieUX variant recolours these to #ffffff with
+ * a #d6d3c4 hover (10.4:1) and leaves its global `a` rule to supply the weight
+ * and underline; ours is scoped to `.markdown`, so both are restated here.
+ * Colour has to be explicit — --ifm-link-color is the site maroon in light mode,
+ * which is invisible on this band. That is what the two inline `style`
+ * attributes this replaces were compensating for.
+ */
+.hero__subtitle a {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* Underline out, colour shifts — AggieUX's hover convention, as in `.markdown a`
+   below. */
+.hero__subtitle a:hover {
+  color: #d6d3c4;
+  text-decoration: none;
+}
+
+[data-theme='dark'] .hero--primary {
+  --ifm-hero-background-color: #3c001c;
+  /* Load-bearing: Infima's light-mode white comes from
+     --ifm-font-color-base-inverse, which is dark again under the dark theme. */
+  --ifm-hero-text-color: #ffffff;
+}
+
+@media (max-width: 996px) {
+  /* Keeps the compact mobile band the template had. Horizontal padding stays 0
+     — the container supplies it, inset and all. */
+  .hero--primary {
+    padding: 2rem 0;
+  }
+}
+
+/**
+ * Heading faces follow AggieUX 2.1.0's shipped stylesheet
+ * (https://aux.tamu.edu/v2/2.1.0/styles/aux-styles.css), which assigns a
+ * different family per level rather than one family to all headings:
+ *
+ *   h1  Oswald 400, uppercase      h4  Open Sans 400
+ *   h2  Oswald 400                 h5  Work Sans 700, uppercase
+ *   h3  Work Sans 600              h6  Open Sans 400
+ *
+ * Note this contradicts AggieUX's own prose page, which says Oswald covers
+ * H1–H3 and Open Sans H4–H6. The compiled CSS is what university sites actually
+ * render, so it wins.
+ *
+ * Only families, weights and the two uppercase levels are aligned — sizes,
+ * colours and line-heights are left to Infima on purpose, since the site has its
+ * own scale and a dark-mode palette to respect.
+ *
+ * Bare element selectors suffice to beat Infima's own `h1,...,h6` rule: equal
+ * specificity, and this file comes later in the cascade.
+ */
+h1 {
+  font-family: var(--aggie-font-display);
+  /* AggieUX sets 400, not a bold weight — Oswald in caps at 400 is the intended
+     look. (Oswald's variable axis also stops at 700, so anything heavier would
+     only ever be a synthesised faux-bold.) */
+  font-weight: 400;
+  text-transform: uppercase;
+  /* Condensed uppercase sets tightly; a little tracking keeps it from clotting. */
+  letter-spacing: 0.015em;
+  line-height: 1.1;
+}
+
+h2 {
+  font-family: var(--aggie-font-display);
+  font-weight: 400;
+}
+
+h3 {
+  font-family: var(--aggie-font-ui);
+  font-weight: 600;
+}
+
+h4 {
+  font-family: var(--aggie-font-body);
+  font-weight: 400;
+}
+
+h5 {
+  font-family: var(--aggie-font-ui);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h6 {
+  font-family: var(--aggie-font-body);
+  font-weight: 400;
+}
+
+/**
+ * Content links, following AggieUX's `a, .link`: bold with a 2px underline that
+ * disappears on hover (the colour comes from --ifm-link-color, set above).
+ *
+ * Scoped to `.markdown` rather than applied to `a` the way AggieUX does, because
+ * Infima's navigation surfaces override link *colour* but not decoration or
+ * weight — `.menu__link`, `.footer__link-item`, `.table-of-contents__link`,
+ * `.breadcrumbs__link` and `.pagination-nav__link` each set colour alone. So a
+ * bare `a { font-weight: 700; text-decoration: underline }` would leave the
+ * sidebar, table of contents, breadcrumbs, footer and prev/next cards bold and
+ * underlined. AggieUX gets away with it because its own nav components reset
+ * both; Infima's do not.
+ *
+ * Colour is left to the variable rather than declared here so that admonitions
+ * keep working: Infima's `.alert` re-points --ifm-link-color at the alert
+ * foreground, and a `.markdown a { color: ... }` rule would outrank it.
+ *
+ * `.hash-link` is the "#" permalink beside each heading. It inherits the link
+ * colour, and bolding and underlining it just looks like damage.
+ */
+.markdown a:not(.hash-link) {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/**
+ * AggieUX removes the underline on hover rather than adding one, leaving the
+ * colour shift as the feedback. Kept scoped to content: setting
+ * --ifm-link-hover-decoration globally would also strip the hover underline from
+ * footer links, where it is the only hover affordance they have.
+ */
+.markdown a:not(.hash-link):hover {
+  text-decoration: none;
+}
+
+/**
+ * Admonition palette: `note` becomes a legal-pad yellow and `warning` an orange.
+ *
+ * `note` is the most-used callout in the docs (61, of which 41 are the controls
+ * catalog's `:::note[Related Resource]`), and Infima gives it
+ * `--ifm-color-secondary-contrast-background`, which is `rgb(253, 253, 254)` —
+ * white to three decimal places. Only its 1px border and left bar were tinted, so
+ * the box barely read as a box at all. The yellow gives it the tonal weight
+ * `tip`'s green already has.
+ *
+ * `warning` moves off yellow as a consequence, not as a separate whim: at
+ * `#fff8e6` it was paler than the new `note`, which would have left the neutral
+ * callout shouting louder than the cautionary one. Orange restores the ordering
+ * note < warning < danger, and keeps `warning` on the warm side of the wheel
+ * where readers expect caution to sit.
+ *
+ * Targeted at Infima's `.alert--*` classes rather than Docusaurus's
+ * `.theme-admonition-*` because the legacy type aliases funnel through the former:
+ * `:::secondary` renders as Note and `:::caution` as Warning, and both carry only
+ * the `alert--` class of the type they alias (see theme-classic's
+ * Admonition/Types.js). Nothing else on this site emits an `.alert--*` class, so
+ * the broader selector costs nothing. Equal specificity with Infima's own rule,
+ * won on source order — custom.css is injected after Infima.
+ *
+ * Three of the four alert variables are set and the fourth deliberately is not:
+ *
+ * - `--ifm-alert-foreground-color` is left alone so it keeps resolving to
+ *   Infima's `*-contrast-foreground` token, which already carries a light-mode
+ *   and a dark-mode value. That one variable colours the body text, the heading,
+ *   the icon (`fill`) and every link inside the box (`.alert` re-points
+ *   `--ifm-link-color` at it), so inheriting it means all four stay in step in
+ *   both themes with no second declaration. Contrast against the new
+ *   backgrounds, light then dark: note 8.3:1 and 11.9:1, warning 9.3:1 and
+ *   12.1:1.
+ * - `--ifm-alert-background-color-highlight` backs `--ifm-code-background`, i.e.
+ *   inline code inside the box. Infima derives it from the old hue, so leaving it
+ *   would put a grey chip on yellow paper and a yellow chip on orange.
+ */
+.alert--secondary {
+  --ifm-alert-background-color: #fbf3d0;
+  --ifm-alert-background-color-highlight: rgba(212, 185, 67, 0.18);
+  --ifm-alert-border-color: #d4b943;
+}
+
+.alert--warning {
+  --ifm-alert-background-color: #fce6d5;
+  --ifm-alert-background-color-highlight: rgba(226, 103, 12, 0.16);
+  --ifm-alert-border-color: #e2670c;
+}
+
+/**
+ * Dark mode needs only the backgrounds restated. Infima's dark theme swaps each
+ * `*-contrast-background` for a dark value and the matching foreground for a
+ * light one; the rules above are theme-agnostic, so they would otherwise paint
+ * the light backgrounds under dark-mode text. The borders carry over unchanged —
+ * both are mid-tone enough to read against the dark page.
+ */
+[data-theme='dark'] .alert--secondary {
+  --ifm-alert-background-color: #3d3618;
+}
+
+[data-theme='dark'] .alert--warning {
+  --ifm-alert-background-color: #4a2b0c;
+}
+
+/**
+ * Footer — AggieUX's `.footer--slim`, matching the sibling Tools site
+ * (https://tools.security.tamu.edu/).
+ *
+ * Two full-bleed bands: a light identity band carrying the logo lockup and the
+ * link columns, over a maroon compliance strip. `.footer` itself *is* the
+ * identity band; the strip is a child that paints its own background edge to
+ * edge. The markup comes from `src/theme/Footer/Layout/index.js`, which explains
+ * why the layout had to be ejected.
+ *
+ * Colours are declared as Infima's own `--ifm-footer-*` variables wherever
+ * Infima has one, since its rules already consume them — only the compliance
+ * strip needs tokens of our own. AggieUX ships no dark mode, so the dark
+ * pairings below are ours; each carries its contrast ratio.
+ */
+.footer {
+  --ifm-footer-background-color: #eaeaea;
+  --ifm-footer-color: #000;
+  --ifm-footer-title-color: #626262; /* 5.0:1 on the band */
+  --ifm-footer-link-color: #500000; /* 13.0:1 */
+  --ifm-footer-link-hover-color: #732f2f; /* 8.1:1 */
+  --aggie-footer-compliance-bg: #500000;
+  --aggie-footer-compliance-color: #fff; /* 15.7:1 on the maroon, both themes */
+
+  /* The horizontal inset belongs to `.footer__container` and the bottom edge to
+     the compliance strip, so only the top is padded here.
+     1rem where AggieUX uses 2rem — deliberately tighter; see `.footer__columns`. */
+  padding: 1rem 0 0;
+
+  /* AggieUX's body line-height, where Infima's is 1.65. Declared once here and
+     inherited, because it sets the whole vertical rhythm of the band: the two
+     wordmark rows, the column header, the gap between link items and the height
+     of the compliance strip. Measured against the Tools site, every one of those
+     is 1.5× its font size. */
+  line-height: 1.5;
+}
+
+[data-theme='dark'] .footer {
+  --ifm-footer-background-color: var(--ifm-background-surface-color); /* #242526 */
+  --ifm-footer-color: var(--ifm-font-color-base); /* 12.0:1 */
+  /* #626262 measures 2.6:1 on the dark surface, and at 1.1rem bold it is not
+     large enough to qualify for the 3:1 threshold, so it needs lifting. */
+  --ifm-footer-title-color: #9a9a9a; /* 5.5:1 */
+  /* The link rose reasoned about at the top of this file. */
+  --ifm-footer-link-color: var(--ifm-link-color); /* 7.8:1 */
+  --ifm-footer-link-hover-color: var(--ifm-link-hover-color);
+}
+
+.footer__container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/**
+ * Vertically tighter than AggieUX, which frames this row with `2rem` of band
+ * padding above, then `1.5rem 0 2rem` of its own margin. Reproduced exactly, that
+ * frame put our band 42px taller than the Tools site's — all of it content, since
+ * our column carries a third link (34px) and Infima leaves a bottom margin on the
+ * last item where their list drops it (8px). The frame gives that height back:
+ * 1rem of band padding and `1rem 0 1.5rem` here, weighted to take more off the
+ * top, which lands the band at 182px against their 180px.
+ *
+ * The horizontal `gap` is AggieUX's, untouched.
+ */
+.footer__columns {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 1rem 0 1.5rem;
+}
+
+/**
+ * `Footer/Links/MultiColumn` wraps the columns in a `.row.footer__links` grid.
+ * `display: contents` promotes each `.footer__col` to a flex child of
+ * `.footer__columns`, so the columns sit beside the identity block the way
+ * AggieUX's do — and `.row`'s negative side margins stop applying for free,
+ * since a `display: contents` box generates none.
+ */
+.footer__links {
+  display: contents;
+}
+
+.footer__column,
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  /* `flex` is spelled out because Infima's `.col` sets `flex: 0 0 100%`, and a
+     flex-basis of 100% would win over `width`. */
+  flex: 0 0 auto;
+  width: 25%;
+  /* Infima pads `.col` horizontally, and under 996px gives `.footer__col` a 3rem
+     bottom margin. Spacing is `.footer__columns`' job here. */
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.footer__column--identity {
+  align-self: center;
+  min-width: 300px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+  /* The lockup reads as one mark, not as a link: colour comes from the band and
+     the underline is the hover affordance, per AggieUX. */
+  color: inherit;
+  text-decoration: none;
+}
+
+.identity:hover {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/**
+ * Infima gives `.footer__logo` a 1rem top margin and a 30rem max-width, both
+ * sized for the centred logo it expects at the foot of the footer.
+ *
+ * The width is 100px where AggieUX declares 75px, because the two sites carry
+ * *different assets*. Theirs (`cache.cloud.tamu.edu/…/TAM-LogoBox.png`) is a
+ * 400×375 canvas of solid maroon, so 75px of element paints 75×70px of mark.
+ * Ours is a 252×252 canvas holding a 180×181 box plus the ® glyph outside its
+ * bottom-right corner, so the same 75px painted a 54px box — visibly smaller.
+ * 100px equalises the painted area: the box lands at 71×72 against their 75×70.
+ *
+ * The negative margins cancel the canvas's transparent gutters — 36.17/252 of
+ * 100px on the left, the same again on the right once the ® is counted — so the
+ * 1rem gap on `.identity` is measured from the edge of the box, as theirs is,
+ * and the ® sits inside that gap rather than pushing the wordmark over.
+ */
+.footer .footer__logo {
+  flex: none;
+  width: 100px;
+  max-width: 100px;
+  margin: 0 -14px;
+}
+
+.wordmark__small,
+.wordmark__large {
+  display: block;
+  font-family: var(--aggie-font-body);
+}
+
+.wordmark__small {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25px;
+}
+
+.wordmark__large {
+  font-size: 1.35rem;
+}
+
+/* AggieUX's `.column__header`. Infima sets `.footer__title` through a `font:`
+   shorthand, which resets the family — so this has to answer in kind, and needs
+   the extra `.footer` class to outrank it. The shorthand also resets
+   line-height, so the band's 1.5 has to be restated rather than inherited. */
+.footer .footer__title {
+  font: italic 700 1.1rem / 1.5 var(--aggie-font-body);
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.footer .footer__items {
+  margin: 0;
+}
+
+.footer__item {
+  margin-bottom: 0.5rem;
+}
+
+/* AggieUX's list closes on the last label rather than on its margin. Infima keeps
+   the margin, which otherwise pads the bottom of the band twice over. */
+.footer__item:last-child {
+  margin-bottom: 0;
+}
+
+.footer .footer__link-item {
+  /* AggieUX's hanging indent: the item is pushed in by a gutter and the marker
+     pulled back into it, so a label that wraps aligns with the first line rather
+     than with the marker. `inline-block` rather than Infima's inline keeps the
+     gutter and the pull-back predictable. */
+  display: inline-block;
+  margin-left: 1.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  /* Restated rather than inherited from the band: Infima sets `line-height: 2` on
+     this class, which would otherwise open the items to a 35px rhythm. */
+  line-height: 1.5;
+  text-decoration: underline;
+}
+
+/* Infima drops the underline on hover; AggieUX keeps it and shifts the colour. */
+.footer .footer__link-item:hover {
+  text-decoration: underline;
+}
+
+/**
+ * The leading double chevron, as a mask rather than an image so it takes its
+ * colour from the link: `currentColor` means Infima's own
+ * `.footer__link-item:hover { color: … }` recolours the marker too, in both
+ * themes, with no second declaration.
+ *
+ * `static/img/angles-right.svg` is AggieUX's own icon, copied from
+ * https://aux.tamu.edu/icons/aux-prod-icons/angles-right.svg. The leading slash
+ * is not a runtime URL and so does not depend on `baseUrl`: Docusaurus puts every
+ * static directory on webpack's `resolve.roots` precisely so that `url('/…')`
+ * resolves at build time (`@docusaurus/core/lib/webpack/base.js:94`), and at
+ * 425 B this one lands under the asset-inlining threshold and ends up a data URI
+ * in the stylesheet. `-webkit-mask` is for Safari below 15.4.
+ */
+.footer .footer__link-item::before {
+  content: '';
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: -1.4rem;
+  margin-right: 0.3rem;
+  background-color: currentColor;
+  -webkit-mask: url('/img/angles-right.svg') no-repeat center / contain;
+  mask: url('/img/angles-right.svg') no-repeat center / contain;
+}
+
+/* `Footer/LinkItem` appends an external-link icon to every off-site link.
+   AggieUX marks links with the leading chevron instead, and both at once is
+   noise. Matched on the element, because the icon's own class is build-hashed. */
+.footer .footer__link-item svg {
+  display: none;
+}
+
+.footer__compliance-wrapper {
+  background-color: var(--aggie-footer-compliance-bg);
+}
+
+/* Upstream's `Footer/Copyright` div, doing the job of AggieUX's
+   `.compliance__list`. The `|` separators are drawn from the items rather than
+   written into the string, so they can be dropped when the strip stacks. */
+.footer .footer__copyright {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  color: var(--aggie-footer-compliance-color);
+  font-size: 1rem;
+}
+
+.footer .footer__copyright a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.footer .footer__copyright > span:not(:last-child)::after {
+  content: '|';
+  margin-left: 0.5rem;
+}
+
+/* AggieUX stacks the columns and drops the separators on small screens. Its 60px
+   of bottom padding on the strip is skipped: that clears a sticky mobile nav
+   this site does not have. */
+@media (max-width: 996px) {
+  .footer__columns {
+    flex-wrap: wrap;
+  }
+
+  .footer__column,
+  .footer__col,
+  .footer__column--identity {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .footer .footer__copyright {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .footer .footer__copyright > span:not(:last-child)::after {
+    content: none;
+  }
+}
+
+/**
+ * The brand mark: the square university logo box, as in the footer identity
+ * block (`img/TAM-LogoBox.svg`, set in `themeConfig.navbar.logo`).
+ *
+ * Sized to fill the navbar's content box exactly rather than to a round number,
+ * so it keeps its proportions if `--ifm-navbar-height` moves. Today that is
+ * 68px - 2 x 8px = 52px, and 52px is also the ceiling: `.navbar` sets a fixed
+ * `height`, so anything taller overflows into the vertical padding, where
+ * `.navbar__brand`'s centring can no longer hold it and the mark visibly sags.
+ *
+ * 52px of *image* is not 52px of *mark*. The artwork is `viewBox="0 0 252 252"`
+ * with its maroon rect at `x=36.17 y=36.16 w=180 h=181.43`, i.e. ~14% transparent
+ * margin per side, so the mark renders 37x37 with ~15px of clear space above and
+ * below. That margin is why no padding is needed here — the asset brings its own.
+ *
+ * Dark mode keeps this same asset, because no reverse variant exists (see the
+ * `logo` comment in docusaurus.config.js). #500000 against the dark navbar's
+ * #242526 is 1.02:1 — but that is WCAG relative luminance, which is blind to hue,
+ * and checked in a real dark render the red-vs-neutral difference keeps the box
+ * edge perceptible. The white letterforms inside are 15.7:1 either way, so the
+ * mark is never load-bearing on that edge. Same asset the footer uses in both
+ * themes; `logo.srcDark` is the hook if a reverse asset ever lands in static/img/.
+ */
+.navbar__logo {
+  height: calc(
+    var(--ifm-navbar-height) - var(--ifm-navbar-padding-vertical) * 2
+  );
+}
+
+/**
+ * AggieUX chrome typography.
+ *
+ * Infima gives every navigation surface --ifm-font-family-base (Open Sans) and
+ * only content headings get the heading family, so the chrome is switched to the
+ * UI face here. Grouped in one rule so the surfaces stay visually consistent
+ * with each other; if one needs to diverge later, split it out rather than
+ * letting it drift.
+ *
+ * Covered: left sidebar (desktop + mobile drawer share `.menu`), navbar and its
+ * dropdowns, right-rail table of contents, breadcrumbs, prev/next pagination,
+ * and the search input. The footer is deliberately absent — it follows AggieUX's
+ * `.footer--slim`, which sets Open Sans throughout; see the footer block above.
+ */
+.menu,
+.navbar,
+.table-of-contents,
+.breadcrumbs,
+.pagination-nav {
+  font-family: var(--aggie-font-ui);
+}
+
+/* Form controls do not inherit the document font, so the search box needs the
+   family named explicitly even though it sits inside `.navbar`. */
+.navbar__search-input {
+  font-family: var(--aggie-font-ui);
+}
+
+/**
+ * Work Sans runs a little wide at sidebar sizes. Infima already sets `.menu` to
+ * weight 500; tightening the tracking slightly buys back horizontal room in a
+ * fixed-width sidebar where several entries are long ("AC-14 Permitted Actions
+ * without Identification or Authentication").
+ */
+.menu__link {
+  letter-spacing: -0.01em;
+  /* Work Sans sets wider than Open Sans, which pushed two of the longer sidebar
+     labels onto a second line. Its x-height is proportionally larger, so a small
+     size reduction reads the same optically while restoring the original line
+     count. */
+  font-size: 0.95rem;
+}
+
+/**
+ * Category rows keep Infima's weight (500, from `.menu`) rather than being
+ * bumped. Work Sans is wider than Open Sans at the same size, and adding weight
+ * on top pushed several category labels onto a second line ("AU - Audit and
+ * Accountability"), making the sidebar taller for no real gain — the disclosure
+ * caret already distinguishes them from leaf links.
+ */
+
+/* The TOC is dense secondary navigation; a touch more weight than Open Sans at
+   the same size keeps Work Sans from looking anaemic at 0.8rem. */
+.table-of-contents__link {
+  font-weight: 500;
+}
+
+/* "Open Cloud Portal" call to action in the navbar: filled button, right side. */
+.navbar__portal-button {
+  padding: 0.35rem 0.9rem;
+  border-radius: 0.375rem;
+  background: var(--ifm-color-primary);
+  color: #fff !important;
+  font-weight: 700;
+}
+
+.navbar__portal-button:hover {
+  background: var(--ifm-color-primary-darker);
+}
+
+[data-theme='dark'] .navbar__portal-button {
+  background: #e5a9a9;
+  color: #4f001a !important;
+}
+
+[data-theme='dark'] .navbar__portal-button:hover {
+  background: #f0b8b8;
+}
+
+.navbar__portal-button svg {
+  display: none;
+}
