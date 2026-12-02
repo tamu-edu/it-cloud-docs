@@ -14,8 +14,11 @@ container is what carries ownership, funding, and access.
 :::note Before you start
 - You must be full-time faculty or staff to submit requests.
 - You need a **cost center** (FAMIS account) that will pay for the account.
-  Charges begin as soon as resources are created. Cloud Services doesn't
-  provide free accounts or credits; only the providers' own
+  Once an account is provisioned, it can incur usage charges even if you have
+  not deployed an application. Provider-native and university-configured
+  logging, security, and configuration-monitoring services can generate
+  billable usage in the account itself. Cloud Services doesn't provide free
+  accounts or credits; only the providers' own
   [free-tier allowances](billing.md#provider-free-tiers) apply.
 - You should have read the [rules of the road](responsibilities.md),
   particularly the data classification limits.

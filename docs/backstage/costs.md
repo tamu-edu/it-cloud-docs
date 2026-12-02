@@ -72,9 +72,12 @@ Center, changes who pays. See [How Billing Works](/start/billing#how-billing-wor
 ## Troubleshooting
 
 **No cost data for an account.** New accounts may take a few days to appear
-after the first billable usage. Accounts with no billable resources show
-nothing; that's correct. If an account has been running for several days and
-shows nothing, email us with the account ID.
+in Vantage after the first billable usage. A newly provisioned account can
+generate charges from platform-enabled services such as logging, security, and
+configuration monitoring even before you deploy a workload. If an account
+shows no cost, first confirm its exact Vantage scope and reporting period. If
+it has been active for several days and still shows nothing despite expected
+usage, email us with the account ID.
 
 **The figure looks like it's for the wrong account.** Don't rely on it; send
 us the entity URL and the Vantage report URL. A scope error matters more than

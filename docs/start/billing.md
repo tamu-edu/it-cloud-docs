@@ -53,7 +53,9 @@ A sandbox Environment is a normal account on a normal cost center. The sandbox
 tier changes the rules (restricted data, one-person team, Azure Dev/Test
 pricing) but not who pays. Cloud Services does not currently fund sandboxes or hand out
 credits. Budget for your sandbox like any other account. A few dollars a month
-is typical for experimentation, but an idle GPU instance can cost hundreds.
+is typical for experimentation, but baseline logging, security, and
+configuration-monitoring usage can produce charges even while no application
+workload is running, and an idle GPU instance can cost hundreds.
 
 ### Provider free tiers
 

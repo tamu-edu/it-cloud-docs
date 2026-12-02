@@ -62,8 +62,11 @@ See [Costs in Vantage](costs.md#set-a-budget--today).
 
 Open the **Costs** and **Wiz** tabs on each container. Confirm figures are
 plausible against Kion and the provider console, and that Wiz shows coverage.
-Containers with no billable resources will show no cost; that's correct. Report
-anything that looks like the wrong scope.
+Once an account is provisioned, platform-enabled logging, security, and
+configuration-monitoring services can produce charges even if you have not
+deployed an application. Very light use may still fall within provider free
+tier allowances and show a low or zero amount. Report any cost that looks like
+the wrong scope, not merely a number that differs from what you expected.
 
 ## 7. Replace CLI workflows
 
