@@ -14,7 +14,9 @@ container is what carries ownership, funding, and access.
 :::note Before you start
 - You must be full-time faculty or staff to submit requests.
 - You need a **cost center** (FAMIS account) that will pay for the account.
-  Charges begin as soon as resources are created. There is no free tier.
+  Charges begin as soon as resources are created. Cloud Services doesn't
+  provide free accounts or credits; only the providers' own
+  [free-tier allowances](billing.md#provider-free-tiers) apply.
 - You should have read the [rules of the road](responsibilities.md),
   particularly the data classification limits.
 - If you are a PI or supporting research, read
@@ -43,11 +45,11 @@ to [Step 2](#step-2--request-the-cloud-account).
 
 4. Read and accept the **Information Resource Responsibility Agreement**. Your
    acceptance is recorded on the Environment.
-5. Select **Create**. The portal opens a pull request and shows you a link.
+5. Select **Create**. 
 
 The Environment appears in the catalog as soon as the request is merged, and a
 default Access Profile is created alongside it that gives the Operating Team
-read access to Vantage and Wiz. It has no cloud accounts yet.
+read access to Vantage and Wiz. It has no cloud accounts yet. See [How Changes Work](/backstage#how-changes-work) for more information about this process.
 
 ## Step 2 — Request the cloud account
 
@@ -59,14 +61,14 @@ read access to Vantage and Wiz. It has no cloud accounts yet.
 4. Give it a **display name** and a one-paragraph **purpose**. The purpose is
    read by the reviewer and shown to anyone browsing the catalog, so be
    specific: "Hosts the Canvas–Banner grade sync service and its PostgreSQL
-   database" is useful; "Dev account" is not.
+   database" is useful; "Dev account" is not. We're an educational institution, after all, so don't be surprised if we start grading you on these in the future.
 5. Select **Create**.
 
 Cloud Services reviews the request, normally within one business day. When it
 is merged, the platform creates the account inside the university's
 organization and connects it to SSO, logging, Vantage, and Wiz. The account's
-page in the portal shows a healthy status when it is ready — usually within an
-hour of merge.
+page in the portal shows a healthy status when it is ready — usually within minutes of merge.  
+See [How Changes Work](/backstage#how-changes-work) for more information about this process.
 
 :::tip One container, many accounts
 You can request several accounts in the same container, including from
@@ -76,14 +78,13 @@ automatically.
 
 ## Step 3 — Grant access
 
-Creating an Environment does not grant cloud-console access, even to the
-Accountable Owner or the Operating Team. Access is always explicit.
+Creating an Environment does not grant cloud-console access, even to the Accountable Owner or the Operating Team. Access is always explicit.
 
 1. Open the Environment or Workspace.
-2. Select **Create**, then **Access Profile**.
+2. Select **Edit** on the Access Profile automatically created for the Operating team, or select **Add Access** to grant additional access.
 3. Choose the container, the **role preset**, and the **Groups** that should
-   have it. Grant the narrowest role that does the job; most teams want one
-   administrative profile for the people who build and one read-only profile
+   have it. Grant the narrowest role that does the job; most teams use one
+   administrative profile for the core people and multiple lesser-privileged profiles
    for everyone else.
 4. Submit. Once merged, members of those Groups see the profile on the
    container's page and can open the console from it.
@@ -95,21 +96,23 @@ work day to day.
 
 Open the **Costs** tab on your new account and follow the link into Vantage.
 Create a budget with an alert at the amount you expect to spend each month.
-Budgets are not created for you. See [Costs in Vantage](../backstage/costs.md).
+Budgets are not created for you at this time. See [Costs in Vantage](../backstage/costs.md).
 
 ## What happens if a request is declined
 
 Reviewers rarely decline, but they will if a request is missing a cost center,
 names a data classification the tier can't support, or describes a workload
 that needs a conversation first (large GPU fleets, controlled data, public
-internet exposure of unusual protocols). You'll get a comment on the pull
-request explaining why and what to change. Resubmit from the same template.
+internet exposure of unusual protocols). The reviewer will reach out to explain why and what to change. Resubmit from the same template.
 
 ## What you cannot request yourself (yet)
 
-- **Custom IAM roles, permission sets, or Azure role definitions.** Access
-  Profiles use fixed presets. If you need something narrower, email
-  [cloudops@tamu.edu](mailto:cloudops@tamu.edu) with the use case.
+- **Roles beyond the presets, or access to only some of a container's
+  accounts.** Access Profiles currently use fixed role presets and cover every
+  account in the container. More granular assignments are coming soon; until
+  then, email [cloudops@tamu.edu](mailto:cloudops@tamu.edu) with the use case
+  rather than over-granting.
+- **Split funding allocations.** Today, the entire Environment or Workspace is funded by a single FAMIS account. Tomorrow, we hope to allow splitting by cloud account, tags, resource groups, or other arbitrary criteria. Until then, email [cloudops@tamu.edu](mailto:cloudops@tamu.edu) to discuss any specific requirements.
 - **Network changes** in AWS or Azure beyond your own subnets: firewall
   openings, Front Door origins, campus subnet sharing, spoke-to-spoke rules.
   Email [cloudops@tamu.edu](mailto:cloudops@tamu.edu); these are quick but

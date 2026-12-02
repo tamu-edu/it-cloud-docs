@@ -21,7 +21,7 @@ flowchart LR
     ENV -->|allocates| R1[AWS Account]
     ENV -->|allocates| R2[Azure Subscription]
     ENV -->|allocates| R3[GCP Project]
-    AP[Access Profile] -->|grants a role on all<br/>allocated accounts to| OT
+    AP[Access Profile] -->|grants a role on<br/>allocated accounts to| OT
     AP -.->|also grants| V[Vantage]
     AP -.->|also grants| W[Wiz]
 ```
@@ -51,8 +51,10 @@ A **sandbox** Environment is for one person's learning and experimentation.
 It may hold only Public or University Internal data, it belongs to the shared
 `cloud-sandbox` system, and Azure sandboxes get Dev/Test pricing. A sandbox
 doesn't need an Operating Team; the portal creates a private one-person team
-for you. A sandbox is still a real account on a real cost center — there is no
-free tier — so [set a budget alert](../backstage/costs.md) the day you get it.
+for you. A sandbox is still a real account on a real cost center — nothing is
+free beyond the providers' own
+[free-tier allowances](billing.md#provider-free-tiers) — so
+[set a budget alert](../backstage/costs.md) the day you get it.
 
 ## Research Workspace
 
@@ -115,24 +117,38 @@ right TeamDynamix queue.
 
 ## Access Profile
 
-An **Access Profile** grants a role to one or more Groups across every cloud
-account allocated to a container. It is the only way anyone gets into a cloud
-console.
+An **Access Profile** grants a role to one or more Groups on the cloud accounts
+allocated to a container. It is the only way anyone gets into a cloud console.
 
-Three properties matter:
+Three properties matter. Two of them are deliberately simple today and will
+become more granular:
 
-- **Role preset.** A small set of fixed roles — administrative or read-only
-  access to the cloud accounts — plus read access to Vantage and Wiz. The
-  options shown in the portal's request form are the current authoritative
-  list.
-- **Access mode.** All access is **standing** today: if you are in the group,
+- **Role.** Today a profile uses a **role preset**: one of a small set of
+  fixed roles — administrative or read-only access to the cloud accounts —
+  plus read access to Vantage and Wiz. The options shown in the portal's
+  request form are the current authoritative list.
+- **Scope.** Today a profile applies to *every* Resource allocated to its
+  container. Add an Azure subscription to an Environment and the Environment's
+  existing profiles cover it.
+- **Access mode.** All access is **standing** today: if you are in the Group,
   you have the role. Cloud Services is moving to **just-in-time** access,
   where you activate elevated roles for a bounded period, in the coming
   months. Nothing changes for you until your profile is migrated and the
   portal tells you.
-- **Scope.** A profile applies to *all* Resources allocated to its container.
-  Add an Azure subscription to an Environment and the Environment's existing
-  profiles cover it.
+
+:::note Presets and whole-container scope are a starting point
+Fixed presets and whole-container scope don't fit every team. Some existing
+role assignments are narrower or more specialized than any preset, and a
+profile often shouldn't reach every account in a container — a contractor who
+needs one subscription, or a role that makes sense in development but not in
+the account holding production data.
+
+More granular assignments — profiles scoped to specific Resources, and roles
+beyond the presets — are coming soon. Until then, if a preset or
+whole-container scope would grant more than someone should have, don't
+over-grant to make it fit: email [cloudops@tamu.edu](mailto:cloudops@tamu.edu)
+with what the person or team needs to do, and we'll arrange the assignment.
+:::
 
 Being a container's Accountable Owner or being on its Operating Team does
 **not** by itself grant cloud access. Access is always explicit. See

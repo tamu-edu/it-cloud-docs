@@ -59,19 +59,20 @@ Cloud accounts show a status from the platform:
 
 | Status | Meaning |
 | --- | --- |
-| **Provisioning** | The request merged; the provider is creating the account. Usually under an hour. |
-| **Ready** | Fully provisioned and connected to SSO, logging, Vantage, and Wiz. |
-| **Degraded** | Something the platform manages isn't healthy. Cloud Services is notified; you don't need to act. |
+| **Provisioning** | The request was approved and merged; the provider is creating resources.  Usually within minutes, but some providers can take hours. Contact us if it seems stuck. |
+| **Ready** | Fully provisioned and connected to SSO, Vantage, Wiz, and other as-needed providers or tools. |
+| **Degraded** | Something the platform manages isn't healthy. Cloud Services was likely notified; you don't need to act, but you can if you want. |
 | **Deleting** | A closure is in progress. |
+
+Click on the status indicator for detailed information about each platform's provisioning state and for troubleshooting information to provide to the Cloud Services team.
 
 ## Requesting things
 
-Every template follows the same pattern: a one-page form, a summary, and a
-link to the pull request the portal opened. You can follow the request from
-your task list under **Create** → **Tasks**. When it merges, the entity
-appears or updates in the catalog.
+Every template follows the same pattern: a one-page form, a summary, and a confirmation that your pull request was opened. You can follow the request from your task list under **Create** → **Tasks**. When it merges, the entity appears or updates in the catalog.  
+  
+If you allowed Backstage to send you push notifications, you'll receive them as things progress.
 
-The templates and what they're for:
+### The templates
 
 | Template | Creates |
 | --- | --- |
@@ -81,8 +82,9 @@ The templates and what they're for:
 | **Access Profile** | A role grant for one or more Groups across a container's accounts, Vantage, and Wiz |
 | **Create a Group** | An operating team, backed by an Entra ID group, optionally flagged as an IT team with a TeamDynamix queue |
 
-See [Get a cloud account](../start/request-account.md) for the end-to-end
-walk-through.
+Some templates may not be visible to you, and we may add new templates in the portal first before updating these docs. Exciting!
+
+See [Get a cloud account](../start/request-account.md) for the end-to-end walk-through. 
 
 ## Keeping the catalog accurate
 
@@ -92,8 +94,5 @@ these current:
 - **Descriptions** on Environments and accounts. Say what runs there.
 - **Accountable Owner** when the responsible person changes roles.
 - **Cost Center** when funding changes.
-- **Group membership** in Entra ID as people join and leave.
+- **Group memberships** as people join and leave.
 
-Owner and Cost Center changes are reviewed; email
-[cloudops@tamu.edu](mailto:cloudops@tamu.edu). Descriptions and Group
-membership you can change yourself.

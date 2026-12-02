@@ -7,7 +7,7 @@ description: How AWS, Azure, and GCP differ at Texas A&M, what each comes with, 
 # Choose a Platform
 
 Texas A&M has enterprise agreements with all three major providers, and the
-portal provisions accounts in each. They are more alike than different: every
+portal can provision accounts in each. They are more alike than different: every
 account gets NetID single sign-on, central logging, Wiz security coverage,
 Vantage cost reporting, and at-cost billing to your department. The
 differences that matter are below.
@@ -50,8 +50,10 @@ platform, use that one. Vendors who say "we support all three" usually mean
 **When it's a toss-up, pick AWS or Azure.** Both have the managed network, the
 longest operational history at Texas A&M, and the most local expertise.
 
-You are not locked in. An Environment can allocate accounts from more than one
-provider, and many production systems at the university span two.
+Just remember: _you are not locked in._ The providers' catalogs are so similar that nearly anything can be built in either of them.  
+For instance, just because your workload needs to access Entra ID does not mean that it can _only_ run in Azure.  
+  
+An Environment or Workspace can allocate accounts from more than one provider, and many production systems at the university span more than one. When it makes sense to, you could even pick and choose the best services from each provider to build your own service. Trust us; our Cloud Portal runs this way.
 
 ## Platform guides
 

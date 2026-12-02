@@ -51,13 +51,14 @@ The one decision that shapes everything else is who operates the Workspace.
 
 You can change models later. Many labs start co-managed while a student
 builds the environment and move to IT-managed when the project reaches steady
-state and the student graduates.
+state and the student graduates. However, department leadership may choose to limit which stewardship models are available to their faculty and staff.
 
 :::tip The graduation problem
 The most common research cloud failure is not technical: the one person who
 understood the environment graduates, and the PI inherits a running bill and
-no documentation. Co-managed and IT-managed models exist to prevent this. If
-you choose self-managed, make sure at least two people are in the Operating
+no documentation. Co-managed and IT-managed models exist to prevent this by encouraging partnership and collaboration with IT.
+
+If you choose self-managed, make sure at least two people are in the Operating
 Team and the Access Profiles at all times.
 :::
 
@@ -109,7 +110,7 @@ datasets at no cost to you. Ask us; we've done it before.
 
 **Where the data lives.** US regions only. Most research data belongs in the
 same region as the compute that processes it; data egress between regions and
-out to the internet is the cost that catches researchers off guard.
+out to the internet is a cost that often catches researchers off guard.
 
 ## Cost management for grants
 
@@ -128,6 +129,6 @@ out to the internet is the cost that catches researchers off guard.
 ## Support
 
 Research Workspaces get the same support as every other container, and Cloud
-Services is happy to join a lab meeting to plan an architecture before you
+Services is happy to join a lab meeting to provide advice or information before you
 request anything. Email [cloudops@tamu.edu](mailto:cloudops@tamu.edu) or book
 a consultation; see [Getting help](../backstage/help.md).

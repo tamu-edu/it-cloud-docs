@@ -35,7 +35,7 @@ Sign in to Vantage with your NetID (`netid@tamu.edu`) if prompted. Your access
 in Vantage comes from your Access Profiles; if you can open a container's
 console you can see its costs.
 
-## Set a budget — today
+## Set a budget — like, right now
 
 Budgets and alerts are **not** created for you, and none were migrated from
 Kion. Create one for every Environment and Workspace you're responsible for:
@@ -46,9 +46,7 @@ Kion. Create one for every Environment and Workspace you're responsible for:
    sensible defaults.
 4. Add the Accountable Owner and at least one engineer as recipients.
 
-That is the single most effective thing you can do about cloud cost. The
-[Vantage budgets documentation](https://docs.vantage.sh/budgets) has the
-details.
+That is the single most effective thing you can do about cloud cost. The [Vantage budgets documentation](https://docs.vantage.sh/budgets) has the details.
 
 ## Understand your bill
 
@@ -60,26 +58,20 @@ billing works and the common causes of surprises.
 
 A few things to know when reconciling:
 
-- **Timing.** Providers finalize a month's charges several days into the
-  next month. Mid-month figures are estimates and can shift slightly.
-- **Credits and discounts** negotiated at the enterprise level are applied
-  before allocation, so Vantage figures reflect what you'll actually be
-  charged.
-- **Shared costs**, such as the managed network, are not charged to you.
-- **Provider console totals differ from Vantage** because they may show
-  list price before discounts, or a different time zone or period. Vantage is
-  the figure that matches your invoice.
+- **Timing.** Providers usually produce cost data once per day, and some service costs can take 1-3 days to appear in this dataset. Providers finalize a month's charges several days into the next month and may change past charges.
+- **Credits and discounts** negotiated at the enterprise level are applied before allocation and may not be visible to you. The Vantage figures reflect what you'll actually be charged.
+- **Shared costs**, such as the managed network, may not be charged to you.
+- **Provider console totals differ from Vantage** because they may show list price before discounts, or a different time zone or period. Vantage is the figure that will match your invoice.
 
 ## Cost ownership
 
 Costs follow the **Cost Center** on the Environment or Workspace. Moving a
 cloud account to a different container, or changing a container's Cost
-Center, changes who pays from the next billing period. Both are reviewed
-changes; email [cloudops@tamu.edu](mailto:cloudops@tamu.edu).
+Center, changes who pays. See [How Billing Works](/start/billing#how-billing-works).
 
 ## Troubleshooting
 
-**No cost data for an account.** New accounts take a day or two to appear
+**No cost data for an account.** New accounts may take a few days to appear
 after the first billable usage. Accounts with no billable resources show
 nothing; that's correct. If an account has been running for several days and
 shows nothing, email us with the account ID.

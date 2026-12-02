@@ -16,12 +16,11 @@ you can do once you're in.
 
 An Access Profile has three parts:
 
-1. **A container** — an Environment or Research Workspace. The profile covers
-   every cloud account allocated to it, now and in the future.
+1. **A scope** — an Environment or Research Workspace. Today the profile
+   covers every cloud account allocated to it, including accounts added later.
 2. **A role preset** — one of a small, fixed set of roles. Each preset maps to
-   the equivalent permission in each provider (an IAM Identity Center
-   permission set in AWS, an RBAC role in Azure, an IAM role in GCP) and to
-   read access in Vantage and Wiz. The request form shows the current list.
+   the equivalent permission in each provider and to read access in Vantage and Wiz.
+   The request form shows the current list.
 3. **One or more Groups** — the Entra ID–backed teams whose members get the
    role.
 
@@ -29,6 +28,14 @@ If you are in a Group named on a profile, you can open every console the
 profile covers. If you aren't, you can see that the profile exists but not use
 it. Membership is managed in the Group's Entra ID group, so adding someone to
 the team is all it takes.
+
+:::note More granular profiles are coming
+Whole-container scope and fixed presets are what's available today. Profiles
+scoped to specific accounts, and roles beyond the presets, are coming soon.
+If the current options would grant more than someone should have, see
+[when the presets or scope don't fit](#when-the-presets-or-scope-dont-fit)
+rather than over-granting.
+:::
 
 :::note Standing access today, just-in-time soon
 Today all access is **standing**: being in the Group is being able to sign in.
@@ -52,17 +59,16 @@ What happens next is provider-specific:
 | Provider | Where you land | Notes |
 | --- | --- | --- |
 | **AWS** | The AWS access portal, listing your accounts and permission sets | Pick the account and role. Sessions are time-limited; sign in again when prompted. |
-| **Azure** | portal.azure.com, signed in, with the subscription visible | Check the directory switcher if you have other tenants. |
-| **GCP** | console.cloud.google.com with the project selected | |
+| **Azure** | `portal.azure.com`, signed in, on the subscription summary page | Check the directory switcher if you have other tenants. |
+| **GCP** | `console.cloud.google.com` with the project selected | |
 
-Bookmark the provider's sign-in page if you like — the AWS access portal URL
-is on your profile, and Azure and GCP are their normal URLs — but keep the
-portal as your map of *what* you have access to.
+:::warning  
+We suggest _**against**_ bookmarking the provider's sign-in page or the cloud account landing page. Some URLs expire, and just-in-time (JIT) access will require initiating access in the Cloud Portal first. Instead, bookmark your Environment's page, or a specific Access Profile, and use the provided links.  
+:::
 
 ## Use the command line
 
-Every provider's CLI supports NetID SSO natively. No access keys, no secrets
-files.
+Every provider's CLI supports NetID SSO natively. No access keys, no secrets files.
 
 | Provider | Command | Guide |
 | --- | --- | --- |
@@ -70,17 +76,16 @@ files.
 | Azure | `az login` | [Azure → Sign in from the command line](../cloud/azure.md#sign-in-from-the-command-line) |
 | GCP | `gcloud auth login` | [GCP → Sign in from the command line](../cloud/gcp.md#sign-in-from-the-command-line) |
 
-Terraform, the SDKs, and most tools use the same cached sign-in automatically.
+Terraform, Ansible, SDKs, and most tools use the same cached sign-in automatically.
 
-**For pipelines and automation**, don't use a person's credentials. Each
+**For pipelines and automation**, never use a person's credentials. Each
 provider supports OIDC workload identity federation from GitHub Actions and
 other CI systems, so a pipeline can assume a role with no stored secret. Ask
 Cloud Services if you need help with the trust configuration.
 
 ## Request an Access Profile
 
-Anyone who is full-time faculty or staff can request a profile; in practice
-the Operating Team does.
+The Accountable Owner or a member of the owning Operating Team can add new Access Profiles.
 
 1. Open the Environment or Workspace.
 2. Select **Create**, then **Access Profile**.
@@ -90,20 +95,30 @@ the Operating Team does.
    - **Access to** — cloud accounts, Vantage, Wiz, or any combination.
    - **Role preset** — administrative or read-only.
    - **Groups** — the teams that should have it.
-4. Submit. The request is reviewed within one business day. When it merges,
-   the profile appears on the container and members can open consoles.
+4. Submit. See [How Changes Work](/backstage#how-changes-work).
 
-Typical pattern for a team: one administrative profile for the engineers who
-build and operate, one read-only profile for managers, auditors, and anyone
-who needs to look. Add Groups to existing profiles rather than creating
-near-duplicates.
+Typical pattern for a team: one administrative profile for the core engineers and admins, one read-only profile for managers, auditors, and anyone who needs to look, and then many least-privileged profiles for others with specific job functions.
 
-**Need a role the presets don't offer?** Email
-[cloudops@tamu.edu](mailto:cloudops@tamu.edu) with the task. Custom roles,
-permission sets, and Azure role definitions are not self-service.
+Add Groups to existing profiles with the right roles and scope, rather than creating near-duplicates.
 
-**Removing a profile** is a template too: **Create** → **Remove Access
-Profile**.
+**Removing a profile** is a template too: follow the delete icon next to an Access Profile to begin the process.
+
+### When the presets or scope don't fit
+
+Two situations aren't covered by the request form yet:
+
+- **You need a role the presets don't offer** — something narrower than
+  administrative, or a specialized role for one job function.
+- **You need access to some of a container's accounts, not all of them.**
+
+Both are known gaps, and some existing assignments already fall into them.
+More granular profiles, including completely custom ones, are coming soon. In the meantime, email
+[cloudops@tamu.edu](mailto:cloudops@tamu.edu) with who needs access, to which
+accounts, and what they need to do; Cloud Services will create the assignment.  
+  
+:::warning  
+Don't grant an administrative profile across a whole container just because it's the closest available option.  
+:::
 
 ## Troubleshooting
 
@@ -112,11 +127,9 @@ Profile**.
 You can see the container but not use its profiles. Almost always: you aren't
 in one of the Groups the profile names.
 
-- Check your own user page in the portal for your Group memberships.
-- Ask the Operating Team to add you to the Entra ID group behind their team.
-  Membership changes take effect within about an hour.
-- If you think you *are* in the group, make sure you signed in with the right
-  NetID (primary versus a secondary or admin account).
+- Check your own user page in the portal for your group memberships.
+- Ask the Operating Team to add you to a group.
+- If you think you *are* in the group, make sure you signed in with the right NetID (often,primary versus a secondary or admin account).
 
 ### The console opens but says access denied
 
@@ -133,11 +146,8 @@ in one of the Groups the profile names.
 
 ### I need temporary elevated access for one task
 
-Until JIT access arrives, ask the Operating Team to add you to the
-administrative Group for the duration, then remove you. Keep the task in a
-ticket or chat so there's a record.
+Until JIT access arrives, ask the Operating Team to add you to an administrative Group for the duration, then remove you. Keep the task in a ticket or chat so there's a record.
 
 ### I used the Kion CLI
 
-`aws sso login` replaces it for AWS; see the AWS guide above. There is no
-single cross-provider CLI; each provider's native tool is the supported path.
+`aws sso login` replaces it for AWS; see the AWS guide above. There is no single cross-provider CLI; each provider's native tool is the supported path.

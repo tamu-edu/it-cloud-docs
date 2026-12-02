@@ -39,6 +39,10 @@ across **every account in a container**, plus Vantage and Wiz. Add an account
 to the Environment and the existing profiles cover it; add a person to the
 Group and they get every profile the Group has.
 
+That is coarser than Kion in two ways: the presets don't cover every role
+that was assigned in Kion, and a profile can't yet be limited to some of a
+container's accounts. More granular profiles are coming soon.
+
 The imported profiles are the standard administrative and read-only
 assignments. Custom roles from Kion are being imported before Kion retires;
 until then, verify them in Kion.

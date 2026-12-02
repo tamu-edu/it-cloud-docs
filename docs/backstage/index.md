@@ -10,7 +10,7 @@ The **TAMU Cloud Portal** at [backstage.it.tamu.edu](https://backstage.it.tamu.e
 is the front door to cloud at Texas A&M. It is a catalog of every Environment,
 Research Workspace, cloud account, team, and permission the university
 operates, with the actions you need attached to each one. It is built on the
-open-source Backstage platform, which is why you'll see that name in URLs.
+open-source [Backstage](https://backstage.io) platform, and we liked the name, which is why you'll see it in references and URLs.
 
 Sign in with your NetID. If you are full-time faculty or staff you can start
 requesting resources immediately; everyone else sees the portal once they've
@@ -45,7 +45,7 @@ scope:
 - **Cost analysis, budgets, and reports** happen in Vantage.
 - **Security investigation and remediation** happen in Wiz.
 - **Incidents and service requests** are tracked in TeamDynamix, routed to
-  the operating team the portal records.
+  the IT team the portal records.
 
 This keeps one place for context and navigation without duplicating anyone
 else's data.
@@ -54,18 +54,20 @@ else's data.
 
 Every request you submit becomes a reviewed pull request against the
 platform's configuration, and the platform reconciles the merged result into
-the cloud providers. This means:
+the cloud providers and tools. This means:
 
-- **Nothing happens instantly.** Requests are approved within one business
-  day today; most will be automatic in the future.
+- **Things may not happen instantly.** Requests are reviewed within one business day today.  
 - **Everything is auditable.** Who asked for what, who approved it, and when it
   took effect are in the history.
 - **The catalog can lead reality briefly.** A new account appears in the
   portal as soon as its request merges, a little before the provider finishes
   creating it. Its page shows a healthy status when it's ready.
 
-See [How the platform is organized](../start/concepts.md) for the model
-behind the catalog.
+See [How the platform is organized](../start/concepts.md) for the model behind the catalog.
+
+:::tip[beep-beep]  
+As we improve our process and guardrails, we _do_ hope to make this automatic for near-instant approvals and provisioning.  
+:::
 
 ## In this section
 

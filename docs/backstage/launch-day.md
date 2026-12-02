@@ -10,10 +10,8 @@ The TAMU Cloud Portal replaced Kion on **December 1, 2026**. Kion remains
 available until **January 1, 2027** so you can compare. Everything you had in
 Kion has been imported; this checklist is how you confirm it.
 
-:::warning Don't work around a gap by creating new accounts
-If something looks missing or wrong, email
-[cloudops@tamu.edu](mailto:cloudops@tamu.edu). Every Kion project and account
-was imported; a gap is a mapping to fix, not a resource to recreate.
+:::warning
+If something looks missing or wrong, email [cloudops@tamu.edu](mailto:cloudops@tamu.edu). Every Kion project and account should be assumed imported; a gap might just be a simple mapping or access fix, not a signal that something was lost or needs to be recreated.
 :::
 
 ## 1. Sign in
@@ -41,7 +39,7 @@ On each Environment or Workspace, check:
 - **Cost Center** — the right FAMIS account?
 - **Data classification** — accurate?
 
-Report anything wrong; owner and cost-center changes are reviewed and fast.
+Report or fix anything wrong.
 
 ## 4. Confirm access
 
@@ -54,7 +52,7 @@ a **custom role** assigned in Kion, it may not be represented yet; those are
 being imported before Kion retires. Verify it still works in Kion and email us
 if it is absent from the portal after mid-December.
 
-## 5. Recreate budgets
+## 5. (Re)create budgets
 
 Kion budgets, alerts, and enforcement actions were **not** migrated. Create a
 Vantage budget on every Environment and Workspace now. It takes two minutes.
@@ -75,8 +73,7 @@ The Kion CLI is retired. Use each provider's native SSO:
 - Azure: `az login`
 - GCP: `gcloud auth login`
 
-See [Accessing cloud accounts](cloud-access.md#use-the-command-line). Pipelines
-should move to OIDC workload identity rather than any person's credentials.
+See [Accessing cloud accounts](cloud-access.md#use-the-command-line). Pipelines and other machine access should move to OIDC workload identity rather than static credentials, or worse, a person's credentials.
 
 ## 8. Update bookmarks and runbooks
 
@@ -97,7 +94,7 @@ before January 1, 2027.
 | Kion | Portal | Note |
 | --- | --- | --- |
 | Project | Environment or Workspace | Split by institutional vs research; may be consolidated or renamed |
-| Cloud Access Role | Access Profile | Covers all accounts in the container; fixed role presets |
+| Cloud Access Role | Access Profile | Today: covers all accounts in the container, with fixed role presets. Per-account scope and more roles are coming soon. |
 | Project owner / admin / member | Accountable Owner, Operating Team, Access Profile groups | Responsibility and permission are now separate things |
 | Financials, budgets, enforcements | Costs tab → Vantage | Budgets not migrated; recreate |
 | Compliance findings | Wiz tab → Wiz | Richer; same findings, better evidence |

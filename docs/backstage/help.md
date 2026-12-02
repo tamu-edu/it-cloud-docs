@@ -24,9 +24,9 @@ Requests for new resources and access are **not** emails; use the portal's
 [request templates](../start/request-account.md). That gives you tracking,
 review, and an audit trail that email can't.
 
-:::note TeamDynamix
-The former Cloud Services TeamDynamix request form has been retired in favor
-of portal templates and [cloudops@tamu.edu](mailto:cloudops@tamu.edu).
+:::note TeamDynamix ("TDX" in IT lingo)
+The former Cloud Account request form has been retired in favor
+of Cloud Portal templates and [cloudops@tamu.edu](mailto:cloudops@tamu.edu).
 Incidents affecting your running workloads should still go to your operating
 team's normal incident process; the portal's **Support** card routes to the
 right queue when one is configured.
@@ -43,7 +43,7 @@ For anything about a specific account or Environment, include:
 - the date and approximate time;
 - your NetID and your Operating Team.
 
-:::danger Never include secrets
+:::danger Never spill the beans
 Don't put passwords, MFA codes, access keys, session tokens, or private
 vulnerability details in an email or chat. Describe the problem; we'll move to
 a restricted channel if needed.
@@ -78,7 +78,7 @@ zero. If the detail view shows a warning or error, include a screenshot.
 
 ## What we help with
 
-- Choosing a platform and designing an architecture
+- Choosing a platform and designing a high-level architecture
 - Networking: subnets, private endpoints, Front Door origins, firewall rules,
   campus connectivity
 - Migrating existing accounts, subscriptions, projects, and workloads into the
@@ -93,7 +93,7 @@ zero. If the detail view shows a warning or error, include a screenshot.
 
 - Operate your workloads. Patching, backups, deployments, and on-call for your
   application are your team's.
-- Write your application or infrastructure code, though we'll review it and
+- Write your application or infrastructure code, though we'll review it when we have the cycles, and
   point you to patterns.
 - Grant access outside the Access Profile model, or custom roles without a
   conversation.

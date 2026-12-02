@@ -67,7 +67,7 @@ The provider ID is the one thing that can't be ambiguous.
    provider account ID and what you expected to see. Don't create a new account
    to work around it; a missing catalog entry is a fix on our side.
 
-:::tip Coming from Kion?
+:::info Coming from Kion?
 Environments and Workspaces may have different names than the Kion Projects
 they replaced, and several Projects may have been consolidated into one.
 Search by cloud account ID; it didn't change. See the
