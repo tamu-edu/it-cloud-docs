@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.0.0">
 <title data-rh="true">Azure Functions | TAMU Cloud Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.cloud.tamu.edu/img/TAM-LogoBox.svg"><meta data-rh="true" name="twitter:image" content="https://docs.cloud.tamu.edu/img/TAM-LogoBox.svg"><meta data-rh="true" property="og:url" content="https://docs.cloud.tamu.edu/cloud/azure/network/services/connect_azure_functions"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Azure Functions | TAMU Cloud Documentation"><meta data-rh="true" name="description" content="- Rule: A Function App that hosts customer workload code must be connected privately to the customer spoke virtual network (VNet). HTTP triggers using anonymous authorization must have internet ingress handled through centralized hub services. HTTP triggers using function-level authorization may be directly exposed to the internet."><meta data-rh="true" property="og:description" content="- Rule: A Function App that hosts customer workload code must be connected privately to the customer spoke virtual network (VNet). HTTP triggers using anonymous authorization must have internet ingress handled through centralized hub services. HTTP triggers using function-level authorization may be directly exposed to the internet."><link data-rh="true" rel="icon" href="/img/favicon.png"><link data-rh="true" rel="canonical" href="https://docs.cloud.tamu.edu/cloud/azure/network/services/connect_azure_functions"><link data-rh="true" rel="alternate" href="https://docs.cloud.tamu.edu/cloud/azure/network/services/connect_azure_functions" hreflang="en"><link data-rh="true" rel="alternate" href="https://docs.cloud.tamu.edu/cloud/azure/network/services/connect_azure_functions" hreflang="x-default"><link rel="stylesheet" href="/assets/css/styles.1aed69fd.css">
-<script src="/assets/js/runtime~main.b1194474.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.aca983d3.js" defer="defer"></script>
 <script src="/assets/js/main.b02e5b76.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -47,17 +47,41 @@
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="private-endpoint-for-internalprivate-access">Private Endpoint for Internal/Private Access<a href="#private-endpoint-for-internalprivate-access" class="hash-link" aria-label="Direct link to Private Endpoint for Internal/Private Access" title="Direct link to Private Endpoint for Internal/Private Access">​</a></h3>
 <p>You may follow the Microsoft documentation for <a href="https://learn.microsoft.com/en-us/azure/azure-functions/functions-create-vnet" target="_blank" rel="noopener noreferrer">using Private Endpoints with Azure Functions</a> as a reference. The key points for the TAMU managed network are:</p>
 <ol>
-<li>Create two subnets in your spoke VNet:<!-- -->
+<li>
+<p>Create two subnets in your spoke VNet:</p>
 <ul>
 <li>A <strong>private endpoint subnet</strong> for the Function App Private Endpoint.</li>
 <li>A <strong>VNet Integration subnet</strong> delegated to <code>Microsoft.Web/serverFarms</code> for outbound traffic. This subnet must have the UDR to the hub firewall associated.</li>
 </ul>
 </li>
-<li>Deploy the Function App on an Elastic Premium or Dedicated App Service Plan in the same region as your spoke VNet.</li>
-<li>Create a <strong>Private Endpoint</strong> targeting the Function App, placing it in the private endpoint subnet. Select <code>No</code> when prompted to <code>Integrate with private DNS zone</code>. DNS records will be created automatically in private DNS zone in the hub VNet.</li>
-<li>Enable <strong>VNet Integration</strong> on the Function App, selecting the delegated integration subnet.</li>
-<li>Set <code>Public network access</code> to <code>Disabled</code> on the Function App (or configure access restrictions with a default Deny rule if needed).</li>
-<li>Verify the Private DNS zone <code>privatelink.azurewebsites.net</code> is updated with the appropriate DNS records for the Private Endpoint by performing a DNS lookup for your Function App&#x27;s private FQDN from a machine inside the TAMU firewall and confirming it resolves to the private endpoint IP. Contact Cloud Services if it does not update.</li>
+<li>
+<p>Deploy the Function App on an Elastic Premium or Dedicated App Service Plan in the same region as your spoke VNet.</p>
+</li>
+<li>
+<p>Create a <strong>Private Endpoint</strong> targeting the Function App, placing it in the private endpoint subnet.</p>
+<p>When prompted to <strong>Integrate with private DNS zone</strong>, select <code>Yes</code>.</p>
+<p>This allows Azure to create the appropriate Private DNS records for the Function App Private Endpoint in a <code>privatelink.azurewebsites.net</code> Private DNS zone associated with your deployment. These spoke-side DNS records are currently used by Cloud Services as the reference for creating the corresponding records in the centrally managed TAMU hub Private DNS zone.</p>
+<blockquote>
+<p><strong>Note:</strong> The customer-created Private DNS zone is not the final enterprise DNS authority for TAMU-wide private resolution. Cloud Services currently mirrors or creates the required records manually in the central hub Private DNS zone. Future automation will perform this central DNS registration automatically.</p>
+</blockquote>
+</li>
+<li>
+<p>Enable <strong>VNet Integration</strong> on the Function App, selecting the delegated integration subnet.</p>
+</li>
+<li>
+<p>Set <strong>Public network access</strong> to <code>Disabled</code> on the Function App, or configure access restrictions with a default Deny rule if needed.</p>
+</li>
+<li>
+<p>Verify private name resolution from a machine inside the TAMU firewall.</p>
+<p>Perform a DNS lookup for the Function App&#x27;s normal hostname:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">&lt;function-app-name&gt;.azurewebsites.net</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="Copy code to clipboard" title="Copy" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>The name should resolve through the private-link DNS chain and ultimately return the Private Endpoint IP address.</p>
+<p>You may also verify the corresponding private-link hostname directly:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">&lt;function-app-name&gt;.privatelink.azurewebsites.net</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="Copy code to clipboard" title="Copy" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>Cloud Services should ensure that the centrally managed TAMU hub Private DNS zone <code>privatelink.azurewebsites.net</code> contains the appropriate records for the Function App Private Endpoint, including the SCM/Kudu record where applicable:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">&lt;function-app-name&gt;.privatelink.azurewebsites.net</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">&lt;function-app-name&gt;.scm.privatelink.azurewebsites.net</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="Copy code to clipboard" title="Copy" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>Contact Cloud Services if the Function App does not resolve to the Private Endpoint IP from inside the TAMU network.</p>
+</li>
 </ol>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="exposing-http-triggers-publicly">Exposing HTTP Triggers Publicly<a href="#exposing-http-triggers-publicly" class="hash-link" aria-label="Direct link to Exposing HTTP Triggers Publicly" title="Direct link to Exposing HTTP Triggers Publicly">​</a></h2>
 <p>The correct approach depends on the <code>authLevel</code> of the HTTP trigger.</p>
