@@ -33,7 +33,7 @@ providers for institutional applications.
 ## Sign in to the Azure portal
 
 1. Open your Environment or Workspace in the
-   [TAMU Cloud Portal](https://backstage.it.tamu.edu).
+   [Backstage](https://backstage.it.tamu.edu).
 2. In the **Access Profiles** card, choose the profile with the role you need.
 3. Select **Open Azure Portal**. You land in
    [portal.azure.com](https://portal.azure.com) already signed in with your

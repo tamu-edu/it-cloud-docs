@@ -1,7 +1,7 @@
 ---
 title: Portal Tour
 sidebar_label: Portal Tour
-description: A page-by-page guide to the TAMU Cloud Portal and how to read an entity page.
+description: A page-by-page guide to Backstage and how to read an entity page.
 ---
 
 # Portal Tour

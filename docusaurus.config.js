@@ -109,7 +109,7 @@ const config = {
           {
             href: 'https://backstage.it.tamu.edu/',
             position: 'right',
-            label: 'Open Cloud Portal',
+            label: 'Open Backstage',
             className: 'navbar__portal-button',
           },
         ],
@@ -130,7 +130,7 @@ const config = {
                 href: 'https://it.tamu.edu/',
               },
               {
-                label: 'TAMU Cloud Portal',
+                label: 'Backstage',
                 href: 'https://backstage.it.tamu.edu/',
               },
               {

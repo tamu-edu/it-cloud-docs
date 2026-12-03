@@ -1,12 +1,12 @@
 ---
-title: TAMU Cloud Portal
+title: Backstage
 sidebar_label: Overview
-description: The TAMU Cloud Portal is where you request cloud resources, see what you own, open consoles, and track cost and security across AWS, Azure, and GCP.
+description: Backstage is where you request cloud resources, see what you own, open consoles, and track cost and security across AWS, Azure, and GCP.
 ---
 
-# TAMU Cloud Portal
+# Backstage
 
-The **TAMU Cloud Portal** at [backstage.it.tamu.edu](https://backstage.it.tamu.edu)
+**Backstage** at [backstage.it.tamu.edu](https://backstage.it.tamu.edu)
 is the front door to cloud at Texas A&M. It is a catalog of every Environment,
 Research Workspace, cloud account, team, and permission the university
 operates, with the actions you need attached to each one. It is built on the
@@ -17,9 +17,9 @@ requesting resources immediately; everyone else sees the portal once they've
 been added to an Environment or Workspace.
 
 :::important Feedback is a gift  
-The Cloud Portal is brand new and under heavy development. We will be making changes often, especially right after initial release, so watch our [Teams channels](/backstage/help) for announcements.
+Backstage is brand new and under heavy development. We will be making changes often, especially right after initial release, so watch our [Teams channels](/backstage/help) for announcements.
 
-**We want to make the Cloud Portal the best tool for _you_, so let us know what you think - the good _and_ the bad!**  
+**We want to make Backstage the best tool for _you_, so let us know what you think - the good _and_ the bad!**  
 :::
 
 ## What you do here

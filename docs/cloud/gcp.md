@@ -52,7 +52,7 @@ see [Choose a platform](index.md).
 ## Sign in to the console
 
 1. Open your Environment or Workspace in the
-   [TAMU Cloud Portal](https://backstage.it.tamu.edu).
+   [Backstage](https://backstage.it.tamu.edu).
 2. In the **Access Profiles** card, choose the profile with the role you need.
 3. Select **Open GCP Console**. You land in
    [console.cloud.google.com](https://console.cloud.google.com) with the

@@ -6,7 +6,7 @@ description: Environments, Research Workspaces, Resources, Operating Teams, Acce
 
 # How the Platform Is Organized
 
-The TAMU Cloud Portal is a catalog. Every cloud account, team, and permission
+Backstage is a catalog. Every cloud account, team, and permission
 is an entry in it, and the entries are connected. Once you understand six
 entity types, every page in the portal reads the same way.
 

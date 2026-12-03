@@ -5,7 +5,7 @@
  */
 export const DOC_SECTIONS = {
   start: 'Getting Started',
-  portal: 'Cloud Portal',
+  portal: 'Backstage',
   aws: 'AWS',
   azure: 'Azure',
   gcp: 'Google Cloud',

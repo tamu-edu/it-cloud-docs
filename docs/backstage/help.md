@@ -20,7 +20,7 @@ before you build than a week after. Reach out early.
 | **Email [cloudsecurity@tamu.edu](mailto:cloudsecurity@tamu.edu)** | Security findings, suspected compromise, exposed credentials, data-handling questions | Urgent items are triaged immediately |
 | **Email [github@tamu.edu](mailto:github@tamu.edu)** | Texas A&M GitHub organizations and teams | Business hours |
 
-Cloud Account Requests have moved out of TeamDynamix ("TDX") and into the Cloud Portal; use the portal's
+Cloud Account Requests have moved out of TeamDynamix ("TDX") and into Backstage; use the portal's
 [request templates](../start/request-account.md).
 
 :::note TeamDynamix ("TDX" in practice)

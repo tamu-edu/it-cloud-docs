@@ -1,12 +1,12 @@
 ---
 title: Kion Transition Checklist
 sidebar_label: Kion Transition Checklist
-description: What to check in the TAMU Cloud Portal before Kion is retired on January 1, 2027.
+description: What to check in Backstage before Kion is retired on January 1, 2027.
 ---
 
 # Kion Transition Checklist
 
-The TAMU Cloud Portal replaced Kion on **December 1, 2026**. Kion remains
+Backstage replaced Kion on **December 1, 2026**. Kion remains
 available until **January 1, 2027** so you can compare. Everything you had in
 Kion has been imported; this checklist is how you confirm it.
 

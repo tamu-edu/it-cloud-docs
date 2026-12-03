@@ -9,7 +9,7 @@ description: What Cloud Services provides, who it is for, and the shortest path 
 Cloud Services, part of Technology Services, operates Texas A&M University's
 public cloud program. We hold the university's enterprise agreements with
 Amazon Web Services, Microsoft Azure, and Google Cloud; we provision and
-govern accounts inside those agreements; and we run the **TAMU Cloud Portal**,
+govern accounts inside those agreements; and we run **Backstage**,
 where you request resources, see what you own, open cloud consoles, and track
 cost and security.
 
@@ -85,7 +85,7 @@ Platforms** team in Microsoft Teams, or book a consultation. Details, including
 office hours, are on the [Getting help](../backstage/help.md) page.
 
 :::info Moving from Kion?
-The TAMU Cloud Portal replaced Kion on December 1, 2026. Kion remains
+Backstage replaced Kion on December 1, 2026. Kion remains
 read-only until January 1, 2027. Start with the
 [Kion transition checklist](../backstage/launch-day.md).
 :::

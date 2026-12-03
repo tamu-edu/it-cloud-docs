@@ -6,7 +6,7 @@ description: Step-by-step guide to requesting an Environment or Research Workspa
 
 # Get a Cloud Account
 
-Everything is requested in the [TAMU Cloud Portal](https://backstage.it.tamu.edu).
+Everything is requested in [Backstage](https://backstage.it.tamu.edu).
 There is no ticket to file and no form outside the portal. The process has two
 steps — create a container, then request the account inside it — because the
 container is what carries ownership, funding, and access.

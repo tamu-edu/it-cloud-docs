@@ -1,7 +1,7 @@
 ---
 title: Kion to Portal Map
 sidebar_label: Kion to Portal Map
-description: How Kion's concepts map to the TAMU Cloud Portal, what changed in the model, and why.
+description: How Kion's concepts map to Backstage, what changed in the model, and why.
 ---
 
 # Kion to Portal Map

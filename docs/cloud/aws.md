@@ -26,7 +26,7 @@ you receive, how you get in, and the rules that come with it.
 ## Sign in to the console
 
 1. Open your Environment or Workspace in the
-   [TAMU Cloud Portal](https://backstage.it.tamu.edu).
+   [Backstage](https://backstage.it.tamu.edu).
 2. In the **Access Profiles** card, choose the profile with the role you need.
 3. Select **Open AWS Console**. You land in the AWS access portal for the
    university; choose the account and permission set.

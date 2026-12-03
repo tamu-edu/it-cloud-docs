@@ -30,7 +30,7 @@ function HomepageHeader() {
         <p className="hero__subtitle">
           How to get, use, and run AWS, Azure, and Google Cloud at Texas A&amp;M:
           accounts, access, networking, cost, and security, all through the
-          TAMU Cloud Portal.
+          Backstage.
         </p>
         <div className={styles.heroActions}>
           <Link className={`button button--lg ${styles.heroButton}`} to="/start">
@@ -39,7 +39,7 @@ function HomepageHeader() {
           <a
             className={`button button--lg ${styles.heroButtonSecondary}`}
             href="https://backstage.it.tamu.edu">
-            Open the Cloud Portal
+            Open Backstage
           </a>
         </div>
       </div>
@@ -53,7 +53,7 @@ export default function Home() {
   return (
     <Layout
       title={siteConfig.title}
-      description="Cloud Services documentation for Texas A&M University: AWS, Azure, and Google Cloud accounts, access, networking, cost, and security through the TAMU Cloud Portal.">
+      description="Cloud Services documentation for Texas A&M University: AWS, Azure, and Google Cloud accounts, access, networking, cost, and security through Backstage.">
       <HomepageHeader />
       <main>
         <HomepageFeatures />

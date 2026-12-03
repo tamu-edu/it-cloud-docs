@@ -53,7 +53,7 @@ longest operational history at Texas A&M, and the most local expertise.
 Just remember: _you are not locked in._ The providers' catalogs are so similar that nearly anything can be built in either of them.  
 For instance, just because your workload needs to access Entra ID does not mean that it can _only_ run in Azure.  
   
-An Environment or Workspace can allocate accounts from more than one provider, and many production systems at the university span more than one. When it makes sense to, you could even pick and choose the best services from each provider to build your own service. Trust us; our Cloud Portal runs this way.
+An Environment or Workspace can allocate accounts from more than one provider, and many production systems at the university span more than one. When it makes sense to, you could even pick and choose the best services from each provider to build your own service. Trust us; our Backstage portal runs this way.
 
 ## Platform guides
 
@@ -66,5 +66,5 @@ An Environment or Workspace can allocate accounts from more than one provider, a
 ## Cloud management
 
 Access, cost, and security for all three platforms are managed through the
-[TAMU Cloud Portal](../backstage/index.md). You do not need separate
+[Backstage](../backstage/index.md). You do not need separate
 accounts, consoles, or tools to see spend and findings across providers.
