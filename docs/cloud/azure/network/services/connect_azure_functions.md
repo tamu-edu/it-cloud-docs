@@ -30,11 +30,45 @@ You may follow the Microsoft documentation for [using Private Endpoints with Azu
 1. Create two subnets in your spoke VNet:
    - A **private endpoint subnet** for the Function App Private Endpoint.
    - A **VNet Integration subnet** delegated to `Microsoft.Web/serverFarms` for outbound traffic. This subnet must have the UDR to the hub firewall associated.
+
 2. Deploy the Function App on an Elastic Premium or Dedicated App Service Plan in the same region as your spoke VNet.
-3. Create a **Private Endpoint** targeting the Function App, placing it in the private endpoint subnet. Select `No` when prompted to `Integrate with private DNS zone`. DNS records will be created automatically in private DNS zone in the hub VNet.
+
+3. Create a **Private Endpoint** targeting the Function App, placing it in the private endpoint subnet.
+
+   When prompted to **Integrate with private DNS zone**, select `Yes`.
+
+   This allows Azure to create the appropriate Private DNS records for the Function App Private Endpoint in a `privatelink.azurewebsites.net` Private DNS zone associated with your deployment. These spoke-side DNS records are currently used by Cloud Services as the reference for creating the corresponding records in the centrally managed TAMU hub Private DNS zone.
+
+   > **Note:** The customer-created Private DNS zone is not the final enterprise DNS authority for TAMU-wide private resolution. Cloud Services currently mirrors or creates the required records manually in the central hub Private DNS zone. Future automation will perform this central DNS registration automatically.
+
 4. Enable **VNet Integration** on the Function App, selecting the delegated integration subnet.
-5. Set `Public network access` to `Disabled` on the Function App (or configure access restrictions with a default Deny rule if needed).
-6. Verify the Private DNS zone `privatelink.azurewebsites.net` is updated with the appropriate DNS records for the Private Endpoint by performing a DNS lookup for your Function App's private FQDN from a machine inside the TAMU firewall and confirming it resolves to the private endpoint IP. Contact Cloud Services if it does not update.
+
+5. Set **Public network access** to `Disabled` on the Function App, or configure access restrictions with a default Deny rule if needed.
+
+6. Verify private name resolution from a machine inside the TAMU firewall.
+
+   Perform a DNS lookup for the Function App's normal hostname:
+
+   ```text
+   <function-app-name>.azurewebsites.net
+   ```
+
+   The name should resolve through the private-link DNS chain and ultimately return the Private Endpoint IP address.
+
+   You may also verify the corresponding private-link hostname directly:
+
+   ```text
+   <function-app-name>.privatelink.azurewebsites.net
+   ```
+
+   Cloud Services should ensure that the centrally managed TAMU hub Private DNS zone `privatelink.azurewebsites.net` contains the appropriate records for the Function App Private Endpoint, including the SCM/Kudu record where applicable:
+
+   ```text
+   <function-app-name>.privatelink.azurewebsites.net
+   <function-app-name>.scm.privatelink.azurewebsites.net
+   ```
+
+   Contact Cloud Services if the Function App does not resolve to the Private Endpoint IP from inside the TAMU network.
 
 ## Exposing HTTP Triggers Publicly
 
