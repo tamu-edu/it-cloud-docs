@@ -364,6 +364,41 @@ h6 {
 }
 
 /**
+ * GFM footnotes, translated from AggieUX's `.footnote` content component
+ * (https://aux.tamu.edu/v2/2.1.0/styles/aux-styles.css). Docusaurus renders the
+ * list inside `section.footnotes` instead of AggieUX's `.footnote > span`, so
+ * the section takes the same Open Sans 0.9rem treatment. A full-width rule and
+ * extra spacing distinguish the notes from the article, while the generated
+ * heading remains available to assistive technology.
+ */
+.markdown .footnotes {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid #d1d1d1;
+  color: #3e3e3e;
+  font-family: var(--aggie-font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.markdown .footnotes > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[data-theme='dark'] .markdown .footnotes {
+  border-top-color: #732f2f;
+  color: #ffffff;
+}
+
+/**
  * Admonition palette: `note` becomes a legal-pad yellow and `warning` an orange.
  *
  * `note` is the most-used callout in the docs (61, of which 41 are the controls

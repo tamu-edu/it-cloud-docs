@@ -10,7 +10,7 @@ description: Who can use TAMU cloud services, how cloud spend is billed to your 
 
 | Role | Can sign in to the portal | Can request Environments, Workspaces, and accounts | Can be granted cloud access |
 | --- | --- | --- | --- |
-| Full-time faculty and staff | Yes | Yes | Yes |
+| Full-time faculty and staff [^1] | Yes | Yes | Yes |
 | Students, student workers, graduate assistants | Once added to an Environment or Workspace | No | Yes |
 | Postdocs, visiting scholars, affiliates | Once added to an Environment or Workspace | No | Yes |
 | External collaborators with a sponsored NetID | Once added to an Environment or Workspace | No | Yes |
@@ -22,6 +22,11 @@ grant the access.
 
 There is no application process and no departmental allocation to negotiate.
 If you are faculty or staff _with authorization_ to use a cost center, you can have an account today (or tomorrow).
+
+[^1]: <p class="margin-bottom--none">Full-time faculty and staff is defined as an account holder having a [`tamuEduPersonScopedAffiliation`](https://docs.security.tamu.edu/docs/identity-security/attribute-services/attribute/tamuedupersonschema#role-based-scoped-affiliations-tamuedupersonscopedaffiliation) role with:</p>
+    - `positionType` of faculty or staff,
+    - `employmentStatus` of active, and 
+    - `domain` of College Station, Galveston, Qatar, Health, School of Law, Agrilife Extension Service, Agrilife Research, TEES, or TEEX.
 
 ## How billing works
 
