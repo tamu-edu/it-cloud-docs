@@ -13,9 +13,8 @@ export default function Redirect() {
 
           <p>
             You have been redirected from a retired documentation site
-            (most likely{' '}
-            <a href="https://support.cloud.tamu.edu">support.cloud.tamu.edu</a>
-            ) to the current <strong>TAMU Cloud Services Documentation</strong>.
+            (most likely support.cloud.tamu.edu) to the current{' '}
+            <strong><Link to="/">TAMU Cloud Services Documentation</Link></strong>.
           </p>
 
           <p>
