@@ -114,7 +114,7 @@ export default function Home() {
               <p className="margin-top--md">
                 Moving from Kion? Start with the{' '}
                 <Link to="/backstage/launch-day">transition checklist</Link>. Kion
-                retires January 1, 2027.
+                retires December 14th, 2026.
               </p>
             </div>
           </div>
