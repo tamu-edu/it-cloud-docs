@@ -15,7 +15,7 @@ before you build than a week after. Reach out early.
 | --- | --- | --- |
 | **Email [cloudops@tamu.edu](mailto:cloudops@tamu.edu)** | Anything about accounts, access, the portal, Vantage, Wiz coverage, networking requests, and questions | Business hours; most replies same day |
 | **Microsoft Teams: *Team - Cloud Platforms*** | Quick questions, community discussion, announcements. There's a channel per platform (AWS, Azure, GCP) and one for the portal. Any faculty or staff member can join. | Best-effort, often fast |
-| **Book a consultation** | Architecture review, migration planning, cost review, "is the cloud right for this?" — 30 or 60 minutes with an engineer via Microsoft Bookings | Scheduled; usually within the week |
+| **Book a consultation** | Architecture review, migration planning, cost review, "is the cloud right for this?" — 30 or 60 minutes with an engineer via [Microsoft Bookings](https://bookings.cloud.microsoft/book/AggieInnovationPlatform1@tamucs.onmicrosoft.com/s/pPFJELmv40m7nsM99TWddg2?ismsaljsauthenabled) | Scheduled; usually within the week |
 | **Office hours** | Drop-in help, no appointment. *Schedule to be announced; watch the Teams team.* | Weekly |
 | **Email [cloudsecurity@tamu.edu](mailto:cloudsecurity@tamu.edu)** | Security findings, suspected compromise, exposed credentials, data-handling questions | Urgent items are triaged immediately |
 | **Email [github@tamu.edu](mailto:github@tamu.edu)** | Texas A&M GitHub organizations and teams | Business hours |
