@@ -86,6 +86,6 @@ office hours, are on the [Getting help](../backstage/help.md) page.
 
 :::info Moving from Kion?
 Backstage replaced Kion on December 1, 2026. Kion remains
-read-only until January 1, 2027. Start with the
+read-only until December 14, 2026 Start with the
 [Kion transition checklist](../backstage/launch-day.md).
 :::

@@ -90,6 +90,6 @@ As we improve our process and guardrails, we _do_ hope to make this automatic fo
 :::info Kion
 The portal replaced Kion as the cloud management interface on
 **December 1, 2026**. Kion remains available read-only until
-**January 1, 2027**. If you are coming from Kion, the
+**December 14, 2026**. If you are coming from Kion, the
 [transition checklist](launch-day.md) is the fastest path.
 :::
