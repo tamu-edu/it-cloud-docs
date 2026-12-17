@@ -55,7 +55,7 @@ What happens next is provider-specific:
 
 | Provider | Where you land | Notes |
 | --- | --- | --- |
-| **AWS** | The AWS access portal, listing your accounts and permission sets | Pick the account and role. Choose the role with the least privileges required to do the job. |
+| **AWS** | The AWS access portal, listing your accounts and permission sets | Choose the role with the least privileges required to do the job. |
 | **Azure** | `portal.azure.com`, signed in, on the subscription summary page | Check the directory switcher if you have other tenants. |
 | **GCP** | `console.cloud.google.com` with the project selected | |
 
