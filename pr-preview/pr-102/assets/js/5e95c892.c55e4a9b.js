@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunktamu_cloud_docs=self.webpackChunktamu_cloud_docs||[]).push([[9647],{7121:(e,s,u)=>{u.r(s),u.d(s,{default:()=>o});u(6540);var c=u(53),r=u(1003),a=u(7559),d=u(2831),t=u(2500),l=u(4848);function o(e){return(0,l.jsx)(r.e3,{className:(0,c.A)(a.G.wrapper.docsPages),children:(0,l.jsx)(t.A,{children:(0,d.v)(e.route.routes)})})}}}]);
