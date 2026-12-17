@@ -60,7 +60,7 @@ What happens next is provider-specific:
 | **GCP** | `console.cloud.google.com` with the project selected | |
 
 :::warning  
-We suggest _**against**_ bookmarking the provider's sign-in page or the cloud account landing page. Some URLs expire, and just-in-time (JIT) access will require initiating access in Backstage first. Instead, bookmark your Environment's page and use the provided links.  
+We suggest _**against**_ bookmarking the provider's sign-in page or the cloud account landing page. Some URLs expire, and just-in-time (JIT) access will require initiating access in Backstage first. Instead, bookmark your Environment or Workspace's page and use the resource console links.  
 :::
 
 ## Use the command line
