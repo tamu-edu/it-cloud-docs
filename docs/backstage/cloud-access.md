@@ -126,7 +126,7 @@ in one of the Groups the profile names.
 
 - Check your own user page in the portal for your group memberships.
 - Ask the Operating Team to add you to a group.
-- If you think you _are_ in the group, make sure you signed in with the right NetID (often,primary versus a secondary or admin account).
+- If you think you _are_ in the group, make sure you signed in with the right NetID (such as a secondary or admin account).
 
 ### The console opens but says access denied
 
