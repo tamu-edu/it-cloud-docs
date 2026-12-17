@@ -47,23 +47,20 @@ you when a profile you use has changed modes. Nothing you need to do now.
 
 ## Open a console
 
-1. Open the Environment, Workspace, or cloud account in the portal.
-2. Find the **Access Profiles** card.
-3. Pick the profile with the role you need. Prefer the narrowest one that does
-   the job; use read-only for looking and administrative only for changing.
-4. Select **Open AWS Console**, **Open Azure Portal**, or **Open GCP Console**.
-5. If prompted, complete the NetID sign-in and Duo.
+Each Environment or Workspace provides a Resources card listing the available Resources.
+
+From the Resources card, select **Open** to open the console for the Resource.
 
 What happens next is provider-specific:
 
 | Provider | Where you land | Notes |
 | --- | --- | --- |
-| **AWS** | The AWS access portal, listing your accounts and permission sets | Pick the account and role. Sessions are time-limited; sign in again when prompted. |
+| **AWS** | The AWS access portal, listing your accounts and permission sets | Pick the account and role. Choose the role with the least privileges required to do the job. |
 | **Azure** | `portal.azure.com`, signed in, on the subscription summary page | Check the directory switcher if you have other tenants. |
 | **GCP** | `console.cloud.google.com` with the project selected | |
 
 :::warning  
-We suggest _**against**_ bookmarking the provider's sign-in page or the cloud account landing page. Some URLs expire, and just-in-time (JIT) access will require initiating access in Backstage first. Instead, bookmark your Environment's page, or a specific Access Profile, and use the provided links.  
+We suggest _**against**_ bookmarking the provider's sign-in page or the cloud account landing page. Some URLs expire, and just-in-time (JIT) access will require initiating access in Backstage first. Instead, bookmark your Environment's page and use the provided links.  
 :::
 
 ## Use the command line
@@ -129,7 +126,7 @@ in one of the Groups the profile names.
 
 - Check your own user page in the portal for your group memberships.
 - Ask the Operating Team to add you to a group.
-- If you think you *are* in the group, make sure you signed in with the right NetID (often,primary versus a secondary or admin account).
+- If you think you _are_ in the group, make sure you signed in with the right NetID (often,primary versus a secondary or admin account).
 
 ### The console opens but says access denied
 
