@@ -47,7 +47,7 @@ you when a profile you use has changed modes. Nothing you need to do now.
 
 ## Open a console
 
-Each Environment or Workspace provides a Resources card listing the available Resources.
+Each Environment or Workspace provides a Resources card listing the allocated Resources.
 
 From the Resources card, select **Open** to open the console for the Resource.
 
